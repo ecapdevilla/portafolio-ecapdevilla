@@ -1,188 +1,920 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portafolio | Ecapdevilla</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<title>Estiben Rafael Capdevilla Pacheco | Desarrollador Full Stack e Ingeniero de Sistemas</title>
+<meta name="description" content="Portafolio profesional de Estiben Rafael Capdevilla Pacheco: Ingeniero de Sistemas y Desarrollador Full Stack. Proyectos desplegados en Vercel, sistemas de gestión, plataformas educativas, web, datos y robótica.">
+<meta name="author" content="Estiben Rafael Capdevilla Pacheco">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Estiben Rafael Capdevilla Pacheco | Desarrollador Full Stack">
+<meta property="og:description" content="Ingeniero de Sistemas y Desarrollador Full Stack. Mira mis proyectos desplegados y en línea: web, gestión, educación, reservas y datos.">
+<meta property="og:image" content="foto-perfil.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%2338bdf8'%3EEC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Estiben Rafael Capdevilla Pacheco",
+  "jobTitle": "Desarrollador Full Stack e Ingeniero de Sistemas",
+  "email": "mailto:estiben.capdevilla@gmail.com",
+  "telephone": "+57 302 323 3326",
+  "address": {"@type": "PostalAddress", "addressLocality": "Soledad", "addressRegion": "Atlántico", "addressCountry": "CO"},
+  "alumniOf": ["Universidad Autónoma del Caribe", "Fundación Universitaria del Área Andina", "SENA"],
+  "sameAs": ["https://github.com/ecapdevilla", "https://www.linkedin.com/in/estiben-rafael-capdevilla-pacheco-9410a9269/"]
+}
+</script>
 <style>
-body{font-family:'Inter',sans-serif}
-.gradient-text{background:linear-gradient(135deg,#6366f1,#06b6d4,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.card-hover{transition:all .3s ease}
-.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.12)}
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --ink:#0f172a; --muted:#5b6b82; --line:#e3e8f0;
+  --navy:#0b1220; --navy-2:#111c33;
+  --brand:#2563eb; --brand-2:#0ea5e9; --accent:#10b981; --amber:#f59e0b;
+  --radius:18px; --shadow:0 10px 30px rgba(15,23,42,.08); --shadow-lg:0 24px 60px rgba(15,23,42,.14);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.font-display{font-family:'Sora','Inter',sans-serif;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin:0 0 .6rem}
+h3{margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{margin:0;padding:0;list-style:none}
+.container{max-width:var(--max);margin:0 auto;padding:0 22px}
+.section{padding:92px 0;position:relative}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--brand);border-radius:2px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:640px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:42px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease,border-color .2s ease;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.32)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(37,99,235,.42)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#e6eefc;border-color:rgba(255,255,255,.18)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-outline:hover{border-color:#c7d2e3;box-shadow:var(--shadow)}
+.btn-wa{background:#16a34a;color:#fff;box-shadow:0 10px 24px rgba(22,163,74,.28)}
+.btn-wa:hover{box-shadow:0 14px 30px rgba(22,163,74,.36)}
+.btn-sm{padding:10px 16px;font-size:.86rem;border-radius:10px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-color:var(--line);box-shadow:0 6px 24px rgba(15,23,42,.06)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;transition:color .3s}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:800;box-shadow:0 6px 16px rgba(37,99,235,.35)}
+.nav.scrolled .brand{color:var(--ink)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:.92rem;font-weight:600;color:rgba(255,255,255,.82);transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav.scrolled .nav-links a{color:#43536b}
+.nav.scrolled .nav-links a:hover{color:var(--brand)}
+.nav-cta{padding:10px 18px;border-radius:10px;background:#fff;color:var(--navy)!important;font-weight:700}
+.nav.scrolled .nav-cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff!important}
+.menu-btn{display:none;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
+.nav.scrolled .menu-btn{color:var(--ink)}
+.menu-btn svg{width:26px;height:26px}
+.mobile-menu{display:none;position:fixed;inset:72px 0 auto 0;z-index:55;background:#fff;border-bottom:1px solid var(--line);padding:14px 22px 22px;box-shadow:var(--shadow-lg)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border:0;margin-top:10px;text-align:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:12px}
+
+/* HERO */
+.hero{background:radial-gradient(1100px 600px at 85% -10%,rgba(14,165,233,.28),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.25),transparent 55%),var(--navy);color:#fff;padding:150px 0 84px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;font-size:.8rem;font-weight:600;margin-bottom:22px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.55rem);margin:0 0 14px;font-weight:800}
+.hero h1 .grad{background:linear-gradient(100deg,#7dd3fc,#38bdf8 40%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-role{font-size:clamp(1.05rem,2vw,1.32rem);font-weight:600;color:#dbe7fb;margin-bottom:18px}
+.hero-role span{color:#7dd3fc}
+.hero-text{color:#a7b6cf;font-size:1.04rem;max-width:600px;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;color:#9fb0ca;font-size:.88rem}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:17px;height:17px;color:#7dd3fc}
+.hero-photo{position:relative;justify-self:center;width:min(360px,100%)}
+.photo-frame{position:relative;border-radius:28px;padding:10px;background:linear-gradient(150deg,rgba(56,189,248,.55),rgba(16,185,129,.35) 45%,rgba(255,255,255,.08));box-shadow:0 30px 80px rgba(2,8,23,.55)}
+.photo-frame img{border-radius:20px;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 18%;width:100%}
+.float-card{position:absolute;background:rgba(15,23,42,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 15px;font-size:.8rem;font-weight:600;color:#e2ecfb;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px rgba(2,8,23,.45)}
+.float-card svg{width:18px;height:18px;color:#34d399}
+.fc-1{top:14%;left:-46px}
+.fc-2{bottom:16%;right:-46px}
+.fc-3{bottom:-20px;left:8%}
+@media(max-width:1020px){.fc-1{left:-10px}.fc-2{right:-10px}}
+
+/* STATS */
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;margin-top:64px}
+.stat{background:rgba(11,18,32,.72);padding:24px 22px}
+.stat b{display:block;font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:800;color:#fff;line-height:1.1}
+.stat span{color:#93a6c4;font-size:.85rem}
+
+/* STACK STRIP */
+.stack-strip{background:#fff;border-bottom:1px solid var(--line);padding:26px 0}
+.stack-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.stack-label{width:100%;text-align:center;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8494ab;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;background:#f1f5fb;border:1px solid var(--line);font-size:.84rem;font-weight:600;color:#334155}
+.chip .cd{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}
+.about-text p+p{margin-top:15px}
+.about-text strong{color:var(--ink)}
+.about-facts{display:grid;gap:14px}
+.fact{display:flex;gap:14px;padding:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.fact-ico{width:42px;height:42px;border-radius:11px;background:#e8f1ff;color:var(--brand);display:grid;place-items:center;flex:none}
+.fact-ico svg{width:21px;height:21px}
+.fact b{display:block;font-size:.92rem}
+.fact span{font-size:.85rem;color:var(--muted)}
+.highlight-list{display:grid;gap:12px;margin-top:26px}
+.highlight-list li{display:flex;gap:11px;align-items:flex-start;font-size:.95rem;color:#334155}
+.highlight-list svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:2px}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.service:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#cdd9ec}
+.service-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e0edff,#dbeafe);color:var(--brand);margin-bottom:18px}
+.service-ico svg{width:25px;height:25px}
+.service h3{font-size:1.12rem;margin-bottom:9px}
+.service p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
+.service ul{display:grid;gap:7px;margin-bottom:22px}
+.service li{font-size:.86rem;color:#41516a;display:flex;gap:8px;align-items:flex-start}
+.service li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+.service .btn{margin-top:auto;align-self:flex-start}
+
+/* PROJECTS */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filter{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.86rem;font-weight:600;color:#42526b;cursor:pointer;transition:all .2s}
+.filter:hover{border-color:#b9c8e0;color:var(--brand)}
+.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filter .count{font-size:.74rem;padding:1px 8px;border-radius:999px;background:rgba(37,99,235,.1);color:var(--brand)}
+.filter.active .count{background:rgba(255,255,255,.16);color:#fff}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.project:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#cdd9ec}
+.project.hidden{display:none}
+.thumb{position:relative;height:168px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.thumb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1px);background-size:16px 16px;opacity:.55}
+.thumb::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-70px;background:rgba(255,255,255,.14)}
+.thumb-mono{position:absolute;right:14px;bottom:-26px;font-family:'Sora',sans-serif;font-weight:800;font-size:7rem;line-height:1;color:rgba(255,255,255,.14);letter-spacing:-.06em}
+.thumb-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;z-index:1}
+.thumb-ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.25)}
+.thumb-ico svg{width:23px;height:23px}
+.thumb-tag{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(2,8,23,.28);border:1px solid rgba(255,255,255,.2)}
+.thumb-title{position:relative;z-index:1;font-family:'Sora',sans-serif;font-weight:700;font-size:1.02rem;line-height:1.25;text-shadow:0 2px 12px rgba(2,8,23,.25)}
+.project-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.project-body p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.tag{font-size:.73rem;font-weight:600;padding:5px 10px;border-radius:8px;background:#f1f5fb;color:#475569;border:1px solid var(--line)}
+.project-actions{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.project-actions .btn{flex:1;min-width:120px}
+.link-ghost{background:#fff;border:1px solid var(--line);color:#334155}
+.link-ghost:hover{border-color:#b9c8e0;color:var(--brand)}
+.projects-note{margin-top:26px;text-align:center;font-size:.9rem;color:var(--muted)}
+
+/* TIMELINE / RESUME */
+.resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.timeline{position:relative;padding-left:28px;display:grid;gap:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brand),#e2e8f0)}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-28px;top:5px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 0 0 4px #e8f1ff}
+.tl-date{font-size:.78rem;font-weight:700;color:var(--brand);letter-spacing:.04em}
+.tl-item h3{font-size:1rem;margin:3px 0 2px}
+.tl-org{font-size:.87rem;font-weight:600;color:#475569;margin-bottom:6px}
+.tl-item p{font-size:.9rem;color:var(--muted)}
+.edu-card{padding:19px 20px;border:1px solid var(--line);border-radius:14px;margin-bottom:13px;background:#fff;display:flex;gap:14px}
+.edu-ico{width:40px;height:40px;border-radius:11px;background:#ecfdf5;color:#059669;display:grid;place-items:center;flex:none}
+.edu-ico svg{width:20px;height:20px}
+.edu-card b{display:block;font-size:.95rem}
+.edu-card span{font-size:.85rem;color:var(--muted)}
+.edu-card .status{display:inline-block;margin-top:5px;font-size:.72rem;font-weight:700;color:#b45309;background:#fef3c7;padding:2px 9px;border-radius:999px}
+.cert-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cert{font-size:.8rem;padding:7px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);color:#3b4a61}
+
+/* CONTACT */
+.contact-wrap{background:radial-gradient(700px 360px at 90% 0%,rgba(14,165,233,.3),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(16,185,129,.22),transparent 55%),var(--navy);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;overflow:hidden;position:relative}
+.contact-wrap h2{color:#fff;margin-bottom:14px}
+.contact-wrap .lead{color:#b6c4db}
+.contact-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.contact-info{display:grid;gap:12px}
+.ci{display:flex;align-items:center;gap:14px;padding:15px 17px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .2s,transform .2s}
+.ci:hover{background:rgba(255,255,255,.11);transform:translateX(4px)}
+.ci-ico{width:40px;height:40px;border-radius:11px;background:rgba(56,189,248,.16);color:#7dd3fc;display:grid;place-items:center;flex:none}
+.ci-ico svg{width:20px;height:20px}
+.ci b{display:block;font-size:.9rem}
+.ci span{font-size:.82rem;color:#9fb0ca}
+
+/* FOOTER */
+.footer{background:var(--navy);color:#93a6c4;padding:34px 0;text-align:center;font-size:.86rem}
+.footer-inner{display:flex;flex-direction:column;gap:8px;align-items:center}
+.footer strong{color:#e2ecfb}
+.footer a{color:#7dd3fc}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:52px}
+  .hero-photo{order:-1;width:min(300px,80%)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.resume-grid,.contact-wrap{grid-template-columns:1fr}
+  .services-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-wrap{padding:38px 28px}
+}
+@media(max-width:760px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .section{padding:70px 0}
+  .hero{padding:120px 0 64px}
+  .services-grid,.projects-grid{grid-template-columns:1fr}
+  .section-head{align-items:flex-start}
+  .float-card{font-size:.74rem;padding:9px 12px}
+}
+@media(max-width:520px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:18px 16px}
+  .stat b{font-size:1.55rem}
+  .hero-actions .btn{flex:1;min-width:150px}
+}
 </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-<!-- Nav -->
-<nav class="fixed w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="#" class="text-xl font-bold gradient-text">Ecapdevilla</a>
-    <div class="hidden md:flex gap-8 text-sm font-medium">
-      <a href="#about" class="hover:text-indigo-600">Sobre mí</a>
-      <a href="#projects" class="hover:text-indigo-600">Proyectos</a>
-      <a href="#skills" class="hover:text-indigo-600">Tecnologías</a>
-      <a href="#contact" class="hover:text-indigo-600">Contacto</a>
-    </div>
-  </div>
-</nav>
+<body>
 
-<!-- Hero -->
-<section class="pt-32 pb-20 px-6">
-  <div class="max-w-6xl mx-auto text-center">
-    <p class="text-indigo-600 font-semibold mb-2">Hola, soy</p>
-    <h1 class="text-5xl md:text-7xl font-black mb-4">Ecapdevilla</h1>
-    <p class="text-2xl md:text-3xl text-slate-500 mb-6">Desarrollador Full Stack & Analista de Datos</p>
-    <p class="max-w-2xl mx-auto text-slate-600 mb-8">Creo soluciones digitales, sistemas de gestión y análisis de datos. Portafolio de proyectos personales y profesionales.</p>
-    <div class="flex justify-center gap-4">
-      <a href="#projects" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Ver proyectos</a>
-      <a href="https://github.com/ecapdevilla" target="_blank" class="border border-slate-300 px-6 py-3 rounded-lg font-semibold hover:bg-slate-100 transition">GitHub</a>
-    </div>
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#inicio" class="brand" aria-label="Inicio - Estiben Capdevilla">
+      <span class="brand-mark">EC</span>
+      <span>Estiben Capdevilla</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="nav-cta">Hablemos</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-</section>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#trayectoria">Trayectoria</a>
+  <a href="#contacto">Contacto</a>
+  <a href="#contacto" class="btn btn-primary">Hablemos de tu proyecto</a>
+</div>
 
-<!-- About -->
-<section id="about" class="py-20 px-6 bg-white">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl font-bold mb-6">Sobre mí</h2>
-    <div class="grid md:grid-cols-2 gap-10">
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-grid">
       <div>
-        <p class="text-slate-600 leading-relaxed mb-4">Soy desarrollador con experiencia en sistemas web, aplicaciones de gestión (ventas, créditos, barberías, gimnasios, droguerías) y análisis de datos. Trabajo con tecnologías modernas como TypeScript, JavaScript, C#, PHP y HTML/CSS.</p>
-        <p class="text-slate-600 leading-relaxed">También tengo interés en educación y análisis de datos, como se refleja en proyectos de MOOCs y análisis de entrevistas a docentes.</p>
+        <span class="badge"><span class="dot"></span> Disponible para proyectos y oportunidades</span>
+        <h1>Estiben Rafael<br><span class="grad">Capdevilla Pacheco</span></h1>
+        <p class="hero-role">Ingeniero de Sistemas · <span>Desarrollador Full Stack</span> · Docente de Tecnología y Robótica</p>
+        <p class="hero-text">Diseño y construyo soluciones digitales completas: sitios web, sistemas de gestión, plataformas educativas, reservas y análisis de datos. Aquí puedes explorar mis proyectos desplegados y ver en acción lo que puedo construir para tu empresa.</p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Ver proyectos en vivo
+          </a>
+          <a href="HV_Estiben_Capdevilla.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+            Descargar hoja de vida
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Soledad, Atlántico · Colombia
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            estiben.capdevilla@gmail.com
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            +57 302 323 3326
+          </span>
+        </div>
       </div>
-      <div class="grid grid-cols-2 gap-4">
-        <div class="bg-slate-50 p-4 rounded-lg text-center">
-          <p class="text-3xl font-bold text-indigo-600">26</p>
-          <p class="text-sm text-slate-500">Repositorios</p>
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <img src="foto-perfil.jpg" alt="Fotografía profesional de Estiben Rafael Capdevilla Pacheco" width="640" height="640">
         </div>
-        <div class="bg-slate-50 p-4 rounded-lg text-center">
-          <p class="text-3xl font-bold text-indigo-600">6</p>
-          <p class="text-sm text-slate-500">Lenguajes</p>
+        <div class="float-card fc-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+          Ingeniero de Sistemas
         </div>
-        <div class="bg-slate-50 p-4 rounded-lg text-center">
-          <p class="text-3xl font-bold text-indigo-600">12.8MB</p>
-          <p class="text-sm text-slate-500">Proyecto más grande</p>
+        <div class="float-card fc-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+          Full Stack · React · Node.js
         </div>
-        <div class="bg-slate-50 p-4 rounded-lg text-center">
-          <p class="text-3xl font-bold text-indigo-600">2026</p>
-          <p class="text-sm text-slate-500">Última actividad</p>
+        <div class="float-card fc-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+          Magíster en Innovación Pedagógica
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b id="statProjects">18+</b><span>Proyectos desplegados y en línea</span></div>
+      <div class="stat"><b>7+</b><span>Años de experiencia en tecnología y educación</span></div>
+      <div class="stat"><b>25+</b><span>Repositorios en GitHub</span></div>
+      <div class="stat"><b>3</b><span>Títulos: Ingeniero, Especialista y Magíster</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STACK STRIP ===== -->
+<div class="stack-strip">
+  <div class="container">
+    <div class="stack-row">
+      <span class="stack-label">Tecnologías con las que trabajo</span>
+      <span class="chip"><span class="cd"></span>React</span>
+      <span class="chip"><span class="cd"></span>Next.js</span>
+      <span class="chip"><span class="cd"></span>TypeScript</span>
+      <span class="chip"><span class="cd"></span>JavaScript</span>
+      <span class="chip"><span class="cd"></span>Node.js</span>
+      <span class="chip"><span class="cd"></span>Express</span>
+      <span class="chip"><span class="cd"></span>PostgreSQL</span>
+      <span class="chip"><span class="cd"></span>Supabase</span>
+      <span class="chip"><span class="cd"></span>MySQL</span>
+      <span class="chip"><span class="cd"></span>Python</span>
+      <span class="chip"><span class="cd"></span>Vite</span>
+      <span class="chip"><span class="cd"></span>Tailwind CSS</span>
+      <span class="chip"><span class="cd"></span>Git / GitHub</span>
+      <span class="chip"><span class="cd"></span>Vercel</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SOBRE MÍ ===== -->
+<section class="section" id="sobre-mi">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="kicker">Sobre mí</span>
+        <h2>Ingeniería, educación y producto digital en un mismo perfil</h2>
+        <p>Soy <strong>Ingeniero de Sistemas</strong> (Universidad Autónoma del Caribe, 2018) con más de <strong>7 años de trayectoria</strong> entre desarrollo de software, bases de datos y docencia en tecnología. Construyo aplicaciones web completas —del requerimiento al despliegue— con JavaScript/TypeScript, React, Next.js, Node.js, Express, PostgreSQL/Supabase y Python.</p>
+        <p>He desarrollado plataformas educativas como <strong>MéritoDocente</strong>, sistemas de gestión para barberías, droguerías, gimnasios y clubes deportivos, sitios institucionales y soluciones de reservas y control de acceso. También acompaño procesos de formación y robótica educativa, lo que me permite <strong>traducir necesidades de negocio en soluciones claras, usables y bien documentadas</strong>.</p>
+        <ul class="highlight-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+            <span>Experiencia en desarrollo full stack, APIs REST, modelado de bases de datos y despliegue en Vercel.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+            <span>Parte del equipo docente del área de Tecnología y Robótica del Colegio Biffi La Salle: <strong>1.er lugar mundial RoboRAVE 2026</strong> (Osaka, Japón) y <strong>1.er lugar VI Feria Gamer Uninorte</strong> con EcoScan IA.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+            <span>Formación de posgrado en pedagogía e innovación educativa: comunicación clara y acompañamiento en la adopción tecnológica.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="about-facts reveal">
+        <div class="fact">
+          <span class="fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><b>Ubicación</b><span>Soledad, Atlántico (Área Metropolitana de Barranquilla). Disponibilidad para viajar y trabajo remoto.</span></div>
+        </div>
+        <div class="fact">
+          <span class="fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg></span>
+          <div><b>Disponibilidad</b><span>Inmediata · Proyectos freelance, consultoría y oportunidades laborales.</span></div>
+        </div>
+        <div class="fact">
+          <span class="fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <div><b>Formación</b><span>Ingeniero de Sistemas · Especialista en Pedagogía y Docencia · Magíster en Educación para la Innovación Pedagógica.</span></div>
+        </div>
+        <div class="fact">
+          <span class="fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+          <div><b>Idiomas</b><span>Español nativo · Inglés A2 (en formación continua).</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Projects -->
-<section id="projects" class="py-20 px-6">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl font-bold mb-2">Proyectos</h2>
-    <p class="text-slate-500 mb-8">Todos mis repositorios públicos y privados de GitHub.</p>
-    <div class="flex flex-wrap gap-3 mb-8">
-      <button onclick="filterProjects('all')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-indigo-600 text-white">Todos</button>
-      <button onclick="filterProjects('TypeScript')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-200 hover:bg-slate-300">TypeScript</button>
-      <button onclick="filterProjects('JavaScript')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-200 hover:bg-slate-300">JavaScript</button>
-      <button onclick="filterProjects('HTML')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-200 hover:bg-slate-300">HTML</button>
-      <button onclick="filterProjects('C#')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-200 hover:bg-slate-300">C#</button>
-      <button onclick="filterProjects('PHP')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-200 hover:bg-slate-300">PHP</button>
+<!-- ===== SERVICIOS ===== -->
+<section class="section section-alt" id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Productos y servicios</span>
+        <h2>¿Qué puedo construir para tu empresa?</h2>
+        <p class="lead">Soluciones digitales a la medida, desde la idea hasta el despliegue y la puesta en marcha. Elige una necesidad y conversemos.</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        Cotizar por WhatsApp
+      </a>
     </div>
-    <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div class="services-grid">
+      <article class="service reveal">
+        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Páginas web y sitios institucionales</h3>
+        <p>Presencia digital profesional, rápida y optimizada para buscadores.</p>
+        <ul>
+          <li>Landing pages y portafolios</li>
+          <li>Sitios institucionales completos</li>
+          <li>Diseño responsive y SEO básico</li>
+        </ul>
+        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20me%20interesa%20una%20p%C3%A1gina%20web%20o%20sitio%20institucional.">Quiero una web</a>
+      </article>
+
+      <article class="service reveal">
+        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+        <h3>Sistemas de gestión a medida</h3>
+        <p>Controla tu operación con paneles claros y reportes en tiempo real.</p>
+        <ul>
+          <li>Ventas, inventario y kardex</li>
+          <li>Clientes, citas y membresías</li>
+          <li>Reportes y control de ingresos</li>
+        </ul>
+        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20necesito%20un%20sistema%20de%20gesti%C3%B3n%20para%20mi%20negocio.">Quiero un sistema</a>
+      </article>
+
+      <article class="service reveal">
+        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <h3>Plataformas educativas y MOOC</h3>
+        <p>Experiencias de aprendizaje digital con seguimiento y evaluación.</p>
+        <ul>
+          <li>Cursos, módulos y lecciones</li>
+          <li>Cuestionarios y progreso</li>
+          <li>Gestión de usuarios y docentes</li>
+        </ul>
+        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20me%20interesa%20una%20plataforma%20educativa%20o%20MOOC.">Quiero una plataforma</a>
+      </article>
+
+      <article class="service reveal">
+        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m9 16 2 2 4-4"/></svg></div>
+        <h3>Reservas y control de acceso</h3>
+        <p>Digitaliza reservas, ingresos y cobros sin planillas ni cuadernos.</p>
+        <ul>
+          <li>Reservas de zonas comunes y alojamiento</li>
+          <li>Control de manillas y confirmación de pago</li>
+          <li>Consultas y reservas por WhatsApp</li>
+        </ul>
+        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20quiero%20digitalizar%20reservas%20o%20control%20de%20acceso.">Quiero digitalizar</a>
+      </article>
+
+      <article class="service reveal">
+        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Datos, reportes y automatización</h3>
+        <p>Convierte tu información en decisiones con análisis y tableros.</p>
+        <ul>
+          <li>Análisis exploratorio con Python y SQL</li>
+          <li>Tableros y reportes automáticos</li>
+          <li>Migración y modelado de bases de datos</li>
+        </ul>
+        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20necesito%20an%C3%A1lisis%20de%20datos%20o%20reportes%20autom%C3%A1ticos.">Quiero análisis de datos</a>
+      </article>
+
+      <article class="service reveal">
+        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 8V4M9 4h6M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></div>
+        <h3>Robótica e IA educativa</h3>
+        <p>Recursos y experiencias STEM para colegios, docentes y estudiantes.</p>
+        <ul>
+          <li>Microclases y guías interactivas</li>
+          <li>Proyectos con Arduino y Scratch</li>
+          <li>Capacitación docente y experiencias con IA</li>
+        </ul>
+        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20me%20interesa%20rob%C3%B3tica%20e%20IA%20educativa%20para%20mi%20instituci%C3%B3n.">Quiero robótica educativa</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- Skills -->
-<section id="skills" class="py-20 px-6 bg-white">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl font-bold mb-8">Tecnologías</h2>
-    <div class="flex flex-wrap gap-3">
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">TypeScript</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">JavaScript</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">HTML/CSS</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">C#</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">PHP</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">Python</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">SQL</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">Git/GitHub</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">Análisis de datos</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">Chart.js</span>
-      <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full font-medium">Tailwind CSS</span>
+<!-- ===== PROYECTOS ===== -->
+<section class="section" id="proyectos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Portafolio en vivo</span>
+        <h2>Proyectos desplegados y listos para explorar</h2>
+        <p class="lead">Cada tarjeta abre una aplicación real desplegada en Vercel. Filtra por tipo de solución y entra directamente a la demo.</p>
+      </div>
+    </div>
+
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar proyectos">
+      <button class="filter active" data-filter="all">Todos <span class="count" data-count="all">0</span></button>
+      <button class="filter" data-filter="web">Web e institucional <span class="count" data-count="web">0</span></button>
+      <button class="filter" data-filter="gestion">Sistemas de gestión <span class="count" data-count="gestion">0</span></button>
+      <button class="filter" data-filter="educacion">Educación e IA <span class="count" data-count="educacion">0</span></button>
+      <button class="filter" data-filter="reservas">Reservas y comunidad <span class="count" data-count="reservas">0</span></button>
+      <button class="filter" data-filter="datos">Datos y finanzas <span class="count" data-count="datos">0</span></button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+
+    <p class="projects-note reveal">
+      ¿Te gustó alguno o quieres algo similar para tu empresa?
+      <a href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tus%20proyectos%20en%20tu%20portafolio%20y%20quiero%20algo%20similar." target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Escríbeme por WhatsApp →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ===== TRAYECTORIA ===== -->
+<section class="section section-alt" id="trayectoria">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Trayectoria</span>
+        <h2>Experiencia, formación y certificaciones</h2>
+        <p class="lead">Más de siete años combinando ingeniería de software, docencia y gestión tecnológica.</p>
+      </div>
+      <a href="HV_Estiben_Capdevilla.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        Ver hoja de vida (PDF)
+      </a>
+    </div>
+
+    <div class="resume-grid">
+      <div class="reveal">
+        <h3 style="font-size:1.15rem;margin-bottom:22px">Experiencia profesional</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-date">2022 — Presente</span>
+            <h3>Desarrollador de Software</h3>
+            <div class="tl-org">Proyectos propios y acompañamiento a terceros</div>
+            <p>Aplicaciones web con JavaScript/TypeScript, Node.js, Express, React, Vite y PostgreSQL/Supabase. APIs REST, control de versiones con Git/GitHub, despliegue en Vercel, levantamiento de requerimientos y soporte a usuarios.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">Enero — Diciembre 2026</span>
+            <h3>Docente de Tecnología y Robótica</h3>
+            <div class="tl-org">Colegio Biffi La Salle College</div>
+            <p>Diseño de experiencias de aprendizaje en tecnología, robótica, programación y pensamiento computacional. El área obtuvo el 1.er lugar mundial en RoboRAVE 2026 (Osaka, Japón) y el 1.er lugar en la VI Feria Gamer Uninorte con EcoScan IA.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2020 — 2022</span>
+            <h3>Especialista en Desarrollo de Software y Soporte Tecnológico</h3>
+            <div class="tl-org">IONER S.A.S.</div>
+            <p>Desarrollo de soluciones y software a la medida, diseño e implementación de bases de datos, integración de APIs, documentación técnica y capacitación a equipos internos.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2019 — 2025</span>
+            <h3>Instructor de Programación y Competencias Digitales</h3>
+            <div class="tl-org">Fundación Gente de Mente</div>
+            <p>Procesos formativos presenciales y virtuales en programación, desarrollo de software y competencias digitales.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2022 — 2023 · 2024</span>
+            <h3>Docente de Informática · Apoyo Operativo y Administrativo</h3>
+            <div class="tl-org">Colegio San José Hermanitas de la Anunciación · SENA</div>
+            <p>Formación en informática y gestión de plataformas, datos académicos, informes y soporte.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-size:1.15rem;margin-bottom:22px">Formación académica</h3>
+        <div class="edu-card">
+          <span class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <div><b>Ingeniero de Sistemas</b><span>Universidad Autónoma del Caribe · 2018 · Tarjeta Profesional N.º 08255410506</span></div>
+        </div>
+        <div class="edu-card">
+          <span class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <div><b>Magíster en Educación para la Innovación Pedagógica</b><span>Fundación Universitaria del Área Andina · 2026</span></div>
+        </div>
+        <div class="edu-card">
+          <span class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <div><b>Especialista en Pedagogía y Docencia</b><span>Fundación Universitaria del Área Andina · 2025</span></div>
+        </div>
+        <div class="edu-card">
+          <span class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <div><b>Especialización en Informática para la Innovación Educativa</b><span>Fundación Universitaria del Área Andina · 2026 — 2027</span><span class="status">En curso</span></div>
+        </div>
+        <div class="edu-card">
+          <span class="edu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <div><b>Tecnólogo en Gestión Eficiente de la Energía</b><span>SENA · 2024 — 2027</span><span class="status">En curso</span></div>
+        </div>
+
+        <h3 style="font-size:1.15rem;margin:26px 0 14px">Certificaciones y cursos</h3>
+        <div class="cert-list">
+          <span class="cert">Certificación por competencia laboral SENA 240201056</span>
+          <span class="cert">Scrum para proyectos de desarrollo de software · SENA</span>
+          <span class="cert">Análisis exploratorio de datos en Python · SENA</span>
+          <span class="cert">Bases de datos con MySQL · SENA</span>
+          <span class="cert">Gerencia de Proyectos bajo estándares PMI · ESAP</span>
+          <span class="cert">Diplomado en Docencia Virtual</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Contact -->
-<section id="contact" class="py-20 px-6">
-  <div class="max-w-6xl mx-auto text-center">
-    <h2 class="text-3xl font-bold mb-4">Contacto</h2>
-    <p class="text-slate-500 mb-8">¿Interesado en colaborar? Contáctame.</p>
-    <div class="flex justify-center gap-6">
-      <a href="https://github.com/ecapdevilla" target="_blank" class="text-slate-600 hover:text-indigo-600 font-medium">GitHub</a>
-      <a href="https://www.linkedin.com/in/ecapdevilla" target="_blank" class="text-slate-600 hover:text-indigo-600 font-medium">LinkedIn</a>
-      <a href="mailto:ecapdevilla@example.com" class="text-slate-600 hover:text-indigo-600 font-medium">Email</a>
+<!-- ===== CONTACTO ===== -->
+<section class="section" id="contacto">
+  <div class="container">
+    <div class="contact-wrap reveal">
+      <div>
+        <span class="kicker" style="color:#7dd3fc">Contacto</span>
+        <h2>¿Hablamos de tu próximo proyecto?</h2>
+        <p class="lead">Estoy disponible para colaborar en proyectos freelance, desarrollo de software a medida, consultoría o vinculación laboral. Cuéntame qué necesitas y te propongo una solución.</p>
+        <div class="contact-actions">
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20sobre%20un%20proyecto.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="mailto:estiben.capdevilla@gmail.com?subject=Contacto%20desde%20tu%20portafolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Enviar correo
+          </a>
+        </div>
+      </div>
+      <div class="contact-info">
+        <a class="ci" href="https://wa.me/573023233326" target="_blank" rel="noopener">
+          <span class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+          <div><b>Teléfono / WhatsApp</b><span>+57 302 323 3326</span></div>
+        </a>
+        <a class="ci" href="mailto:estiben.capdevilla@gmail.com">
+          <span class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><b>Correo electrónico</b><span>estiben.capdevilla@gmail.com</span></div>
+        </a>
+        <a class="ci" href="https://www.linkedin.com/in/estiben-rafael-capdevilla-pacheco-9410a9269/" target="_blank" rel="noopener">
+          <span class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 8v.01M12 17v-3.5a2.5 2.5 0 0 1 5 0V17M12 11v6"/></svg></span>
+          <div><b>LinkedIn</b><span>estiben-rafael-capdevilla-pacheco</span></div>
+        </a>
+        <a class="ci" href="https://github.com/ecapdevilla" target="_blank" rel="noopener">
+          <span class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg></span>
+          <div><b>GitHub</b><span>github.com/ecapdevilla</span></div>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="py-8 text-center text-slate-400 text-sm">
-  © 2026 Ecapdevilla. Portafolio personal.
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>© <span id="year">2026</span> <strong>Estiben Rafael Capdevilla Pacheco</strong> — Ingeniero de Sistemas y Desarrollador Full Stack.</div>
+    <div>Portafolio profesional · <a href="https://github.com/ecapdevilla" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/estiben-rafael-capdevilla-pacheco-9410a9269/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
 </footer>
 
 <script>
-const REPOS = [
-{"name":"sistemalauritzen","html_url":"https://github.com/ecapdevilla/sistemalauritzen","language":"HTML","size":0,"updated_at":"2026-11-14","description":"Análisis exhaustivo de entrevista semiestructurada a docentes","private":true},
-{"name":"mooc-docente","html_url":"https://github.com/ecapdevilla/mooc-docente","language":"JavaScript","size":4131,"updated_at":"2026-11-10","description":"MOOC para docentes","private":false},
-{"name":"barberia","html_url":"https://github.com/ecapdevilla/barberia","language":"TypeScript","size":316,"updated_at":"2026-11-08","description":"Sistema de barbería","private":false},
-{"name":"drogueria","html_url":"https://github.com/ecapdevilla/drogueria","language":"TypeScript","size":541,"updated_at":"2026-11-07","description":"Sistema de droguería","private":false},
-{"name":"parqueadero-alpr-pruebas","html_url":"https://github.com/ecapdevilla/parqueadero-alpr-pruebas","language":"HTML","size":26,"updated_at":"2026-11-04","description":"Pruebas de reconocimiento de placas (ALPR)","private":false},
-{"name":"tech-learning-hub","html_url":"https://github.com/ecapdevilla/tech-learning-hub","language":"HTML","size":12841,"updated_at":"2026-09-30","description":"Hub de aprendizaje tecnológico","private":false},
-{"name":"origen-platform","html_url":"https://github.com/ecapdevilla/origen-platform","language":"TypeScript","size":368,"updated_at":"2026-09-06","description":"Plataforma web","private":false},
-{"name":"portafolio-ecosofico","html_url":"https://github.com/ecapdevilla/portafolio-ecosofico","language":null,"size":1262,"updated_at":"2026-05-30","description":"Portafolio personal","private":false},
-{"name":"sena","html_url":"https://github.com/ecapdevilla/sena","language":"HTML","size":10,"updated_at":"2026-05-09","description":"Proyecto SENA","private":false},
-{"name":"avifauna-biffi-la-salle","html_url":"https://github.com/ecapdevilla/avifauna-biffi-la-salle","language":"HTML","size":10,"updated_at":"2026-04-24","description":"Proyecto avifauna","private":false},
-{"name":"Biffi2026LabFisicaQuimica","html_url":"https://github.com/ecapdevilla/Biffi2026LabFisicaQuimica","language":"HTML","size":2,"updated_at":"2026-02-03","description":"Laboratorio de física y química 2026","private":false},
-{"name":"Biffi2026","html_url":"https://github.com/ecapdevilla/Biffi2026","language":"HTML","size":26,"updated_at":"2026-02-02","description":"Proyecto educativo 2026","private":false},
-{"name":"APICreditos","html_url":"https://github.com/ecapdevilla/APICreditos","language":"C#","size":88,"updated_at":"2025-12-09","description":"API de créditos","private":false},
-{"name":"SalesForce360","html_url":"https://github.com/ecapdevilla/SalesForce360","language":"HTML","size":19,"updated_at":"2025-11-28","description":"Sistema SalesForce 360","private":false},
-{"name":"miMente","html_url":"https://github.com/ecapdevilla/miMente","language":"HTML","size":203,"updated_at":"2025-11-11","description":"Proyecto miMente","private":false},
-{"name":"BarberApp","html_url":"https://github.com/ecapdevilla/BarberApp","language":"JavaScript","size":75,"updated_at":"2025-11-09","description":"App de barbería","private":false},
-{"name":"barber","html_url":"https://github.com/ecapdevilla/barber","language":"HTML","size":106,"updated_at":"2025-11-06","description":"Sistema de barbería","private":false},
-{"name":"FamiliaCapdevillaPortacio","html_url":"https://github.com/ecapdevilla/FamiliaCapdevillaPortacio","language":"HTML","size":6,"updated_at":"2025-11-06","description":"Portafolio familiar","private":false},
-{"name":"propuesta-Escuela-Normal","html_url":"https://github.com/ecapdevilla/propuesta-Escuela-Normal","language":"HTML","size":23,"updated_at":"2025-10-29","description":"Propuesta para escuela normal","private":false},
-{"name":"gym","html_url":"https://github.com/ecapdevilla/gym","language":"HTML","size":143,"updated_at":"2025-10-24","description":"Sistema para gimnasios","private":false},
-{"name":"mooc-rural","html_url":"https://github.com/ecapdevilla/mooc-rural","language":"HTML","size":104,"updated_at":"2025-10-08","description":"MOOC rural","private":false},
-{"name":"mis-imagenes-mooc","html_url":"https://github.com/ecapdevilla/mis-imagenes-mooc","language":null,"size":69,"updated_at":"2025-09-29","description":"Imágenes de apoyo para MOOC","private":false},
-{"name":"AppSistemaCredito","html_url":"https://github.com/ecapdevilla/AppSistemaCredito","language":"TypeScript","size":148,"updated_at":"2025-07-12","description":"App sistema de crédito","private":true},
-{"name":"ventas_sistema","html_url":"https://github.com/ecapdevilla/ventas_sistema","language":"PHP","size":7684,"updated_at":"2025-06-09","description":"Sistema de ventas","private":false},
-{"name":"ecapdevilla.github.io","html_url":"https://github.com/ecapdevilla/ecapdevilla.github.io","language":"HTML","size":99,"updated_at":"2025-06-02","description":"Portafolio personal (GitHub Pages)","private":false},
-{"name":"page","html_url":"https://github.com/ecapdevilla/page","language":null,"size":23,"updated_at":"2025-06-02","description":"Página personal","private":false}
+/* ===== DATA DE PROYECTOS ===== */
+const CATEGORIES = {
+  web:       { label: "Web e institucional", g1: "#1d4ed8", g2: "#0ea5e9", icon: "globe" },
+  gestion:   { label: "Sistema de gestión",  g1: "#4338ca", g2: "#7c3aed", icon: "grid" },
+  educacion: { label: "Educación e IA",      g1: "#047857", g2: "#10b981", icon: "cap" },
+  reservas:  { label: "Reservas",            g1: "#b45309", g2: "#f59e0b", icon: "calendar" },
+  datos:     { label: "Datos y finanzas",    g1: "#0f766e", g2: "#0891b2", icon: "chart" }
+};
+
+const ICONS = {
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+};
+
+const PROJECTS = [
+  {
+    title: "Apartamentos Amoblados Cartagena",
+    mono: "AC",
+    cat: "web",
+    desc: "Sitio web de alojamiento con catálogo de apartamentos, consulta de disponibilidad y reservas directas por WhatsApp. Pago al llegar.",
+    tags: ["Next.js", "Supabase", "Tailwind", "WhatsApp"],
+    url: "https://apartamentos-cartagena.vercel.app/"
+  },
+  {
+    title: "IED San Miguel Arcángel",
+    mono: "SM",
+    cat: "web",
+    desc: "Sitio institucional completo para una institución educativa distrital: noticias, admisiones, sedes, galería, transparencia, PQRS y portal.",
+    tags: ["Next.js", "Tailwind", "SEO"],
+    url: "https://ied-san-miguel-next.vercel.app/"
+  },
+  {
+    title: "Barbería El Corte",
+    mono: "BC",
+    cat: "gestion",
+    desc: "Sistema de gestión integral para barbería: servicios, clientes, agenda, ventas y control de ingresos.",
+    tags: ["Next.js", "TypeScript", "Supabase"],
+    url: "https://barberia-three-sigma.vercel.app/"
+  },
+  {
+    title: "Droguería · Gestión farmacéutica",
+    mono: "DR",
+    cat: "gestion",
+    desc: "Sistema de gestión para droguería: inventario, ventas, kardex, clientes y reportes del negocio.",
+    tags: ["Vite", "TypeScript", "Supabase"],
+    url: "https://drogueria-ten.vercel.app/"
+  },
+  {
+    title: "ORIGEN · Gestión de gimnasio",
+    mono: "OR",
+    cat: "gestion",
+    desc: "Plataforma multirol para administrar un gimnasio: entrenadores, clientes, asistencia, membresías y seguimiento.",
+    tags: ["React", "TypeScript", "Vite"],
+    url: "https://frontend-pied-gamma-56.vercel.app/"
+  },
+  {
+    title: "Club Deportivo Rojica Volley",
+    mono: "RV",
+    cat: "gestion",
+    desc: "Propuesta y demo de software de gestión para club deportivo: matrícula, mensualidades, asistencias, grupos y reportes.",
+    tags: ["HTML", "JavaScript", "Reportes"],
+    url: "https://club-deportivo-rojica-volley.vercel.app/"
+  },
+  {
+    title: "MéritoDocente · Plataforma MOOC",
+    mono: "MD",
+    cat: "educacion",
+    desc: "Plataforma educativa para preparar el Concurso de Méritos Docentes: cursos, módulos, lecciones, evaluaciones y seguimiento de progreso.",
+    tags: ["Node.js", "Express", "PostgreSQL", "Supabase"],
+    url: "https://mooc-docente.vercel.app/"
+  },
+  {
+    title: "MéritoDocente · Pitch Experience",
+    mono: "MP",
+    cat: "educacion",
+    desc: "Pitch interactivo y recorrido de producto de MéritoDocente con demo interactiva de Merito360.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    url: "https://meritodocente-pitch.vercel.app/"
+  },
+  {
+    title: "Aves Biffi · Observatorio de biodiversidad",
+    mono: "AB",
+    cat: "educacion",
+    desc: "Observatorio digital de biodiversidad lasallista para el registro y la visualización de aves.",
+    tags: ["Vite", "JavaScript", "Datos"],
+    url: "https://aves-biffi-observatorio.vercel.app/"
+  },
+  {
+    title: "Avistamiento de Aves · Guía digital",
+    mono: "AV",
+    cat: "educacion",
+    desc: "Guía digital interactiva de avifauna para estudiantes del Colegio Biffi La Salle.",
+    tags: ["HTML", "JavaScript", "Tailwind"],
+    url: "https://aves-guardianes-preview.vercel.app/"
+  },
+  {
+    title: "Misión Robot · Microclase de robótica 9.º",
+    mono: "MR",
+    cat: "educacion",
+    desc: "Experiencia educativa interactiva para una microclase de robótica de grado 9.º: misiones, conceptos y actividades.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    url: "https://microclase-robot-grado9.vercel.app/"
+  },
+  {
+    title: "Diplomado Virtual en IA y Desarrollo de Aplicaciones",
+    mono: "IA",
+    cat: "educacion",
+    desc: "Micrositio académico para el diplomado virtual en inteligencia artificial y desarrollo de aplicaciones.",
+    tags: ["HTML", "Tailwind", "JavaScript"],
+    url: "https://deployvercel-kohl-five.vercel.app/"
+  },
+  {
+    title: "Tech Learning Hub · MOOC",
+    mono: "TL",
+    cat: "educacion",
+    desc: "Hub de aprendizaje tecnológico con contenidos, guías y recursos para estudiantes.",
+    tags: ["Next.js", "React"],
+    url: "https://tech-learning-hub-vert.vercel.app/"
+  },
+  {
+    title: "Edificio Aqualina P.H. · Reservas",
+    mono: "AQ",
+    cat: "reservas",
+    desc: "Plataforma de gestión de reservas de zonas comunes, apartamentos y limpieza para un edificio residencial.",
+    tags: ["Next.js", "Supabase", "Tailwind"],
+    url: "https://reservas-entrelagos-pruebas.vercel.app/"
+  },
+  {
+    title: "Aqualina · Control de manillas",
+    mono: "AM",
+    cat: "reservas",
+    desc: "Control digital de manillas de acceso con confirmación automática de pago y panel para recepción.",
+    tags: ["Next.js", "Supabase"],
+    url: "https://aqualina-demo-rosy.vercel.app/"
+  },
+  {
+    title: "Análisis de Entrevista a Docentes · Lauritzen",
+    mono: "LA",
+    cat: "datos",
+    desc: "Aplicación de análisis de entrevistas semiestructuradas a docentes: categorías, hallazgos y reportes visuales.",
+    tags: ["HTML", "JavaScript", "Visualización"],
+    url: "https://sistemalauritzen.vercel.app/"
+  },
+  {
+    title: "Análisis Plan de Área · Technology & Robotics",
+    mono: "PA",
+    cat: "datos",
+    desc: "Tablero de análisis del plan de área de Tecnología y Robótica para la toma de decisiones pedagógicas.",
+    tags: ["HTML", "JavaScript", "Datos"],
+    url: "https://vercel-analisis.vercel.app/"
+  },
+  {
+    title: "CapdevillaPortacio · Finanzas",
+    mono: "CP",
+    cat: "datos",
+    desc: "Aplicación web de control diario de finanzas familiares: ingresos, gastos, categorías y reportes.",
+    tags: ["Vite", "TypeScript", "Finanzas"],
+    url: "https://capdevillaportacio-finanzas.vercel.app/"
+  }
 ];
-function filterProjects(lang){
-  document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('bg-indigo-600','text-white');b.classList.add('bg-slate-200');});
-  event.target.classList.add('bg-indigo-600','text-white'); event.target.classList.remove('bg-slate-200');
-  renderProjects(lang);
-}
-function renderProjects(lang){
-  const grid=document.getElementById('projectsGrid');
-  const filtered = lang==='all' ? REPOS : REPOS.filter(r=>r.language===lang);
-  grid.innerHTML = filtered.map(r=>`
-    <div class="card-hover bg-white rounded-xl shadow-md overflow-hidden">
-      <div class="p-6">
-        <div class="flex justify-between items-start mb-3">
-          <h3 class="font-bold text-lg">${r.name}</h3>
-          ${r.private ? '<span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded">Privado</span>' : ''}
+
+/* ===== RENDER ===== */
+const grid = document.getElementById('projectsGrid');
+function renderProjects(filter) {
+  const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === filter);
+  grid.innerHTML = list.map((p, i) => {
+    const c = CATEGORIES[p.cat];
+    const wa = 'https://wa.me/573023233326?text=' + encodeURIComponent('Hola Estiben, vi tu proyecto "' + p.title + '" en tu portafolio y quiero algo similar.');
+    return `
+    <article class="project reveal in" data-cat="${p.cat}" style="--g1:${c.g1};--g2:${c.g2};transition-delay:${Math.min(i * 40, 240)}ms">
+      <div class="thumb">
+        <div class="thumb-top">
+          <span class="thumb-ico">${ICONS[c.icon]}</span>
+          <span class="thumb-tag">${c.label}</span>
         </div>
-        <p class="text-slate-600 text-sm mb-4">${r.description}</p>
-        <div class="flex justify-between items-center text-xs text-slate-400">
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>${r.language||'—'}</span>
-          <span>${r.size} KB</span>
-          <span>${r.updated_at}</span>
-        </div>
-        <a href="${r.html_url}" target="_blank" class="mt-4 inline-block text-indigo-600 text-sm font-semibold hover:underline">Ver en GitHub →</a>
+        <div class="thumb-title">${p.title}</div>
+        <span class="thumb-mono" aria-hidden="true">${p.mono}</span>
       </div>
-    </div>
-  `).join('');
+      <div class="project-body">
+        <p>${p.desc}</p>
+        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div class="project-actions">
+          <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 14 20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>
+            Ver demo en vivo
+          </a>
+          <a class="btn link-ghost btn-sm" href="${wa}" target="_blank" rel="noopener">Quiero algo así</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
 }
+
+/* Contadores de filtros */
+const counts = { all: PROJECTS.length };
+PROJECTS.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+document.querySelectorAll('[data-count]').forEach(el => el.textContent = counts[el.dataset.count] || 0);
+document.getElementById('statProjects').textContent = PROJECTS.length + '+';
+
+/* Filtros */
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter');
+  if (!btn) return;
+  document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(btn.dataset.filter);
+});
 renderProjects('all');
+
+/* Nav scroll */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* Menú móvil */
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  nav.classList.add('scrolled');
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  onScroll();
+}));
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
