@@ -10,15 +10,15 @@ Fecha de inicio: 2026-12-17.
 
 | Fase | Objetivo | Estado | Criterio de salida |
 |---|---|---|---|
-| **F0 · Gobierno y documentación base** | Repo entendible y operable por cualquier persona o agente | En curso | README reproducible, AGENTS.md, LICENSE, ADR, operación documentada |
-| **F1 · Privacidad, seguridad y accesibilidad crítica** | Eliminar riesgo de datos y barreras de accesibilidad | En curso | `repos_list.json` fuera del sitio; axe sin violaciones críticas/serias; contraste AA en controles |
+| **F0 · Gobierno y documentación base** | Repo entendible y operable por cualquier persona o agente | ✅ Completada | README reproducible, AGENTS.md, LICENSE, ADR, operación documentada |
+| **F1 · Privacidad, seguridad y accesibilidad crítica** | Eliminar riesgo de datos y barreras de accesibilidad | ✅ Completada | `repos_list.json` fuera del sitio; axe sin violaciones críticas/serias; contraste AA en controles |
 | **F2 · Verificación automática y CI** | Gates repetibles que impidan regresiones | Pendiente | Workflow verde en `main` (HTML, enlaces, axe, secretos) + ejecución semanal de enlaces + plantilla PR |
 | **F3 · Rendimiento, privacidad y operación** | Presupuesto medido y monitoreo básico | Pendiente | Presupuesto documentado y cumplido; analítica privacy-friendly y uptime activos; terceros revisados |
 | **F4 · Release y mejora continua** | Ciclo de vida gestionado y reauditoría periódica | Pendiente | Release `v1.0.0` etiquetado, CHANGELOG, runbook validado, scorecard actualizado |
 
 ---
 
-## Fase 0 · Gobierno y documentación base
+## Fase 0 · Gobierno y documentación base — ✅ Completada (2026-12-17, commit `94d5242`)
 
 **Objetivo:** que una persona o agente nuevo entienda el repositorio, pueda actualizar proyectos/CV/foto y desplegar o revertir sin depender del historial de chat.
 
@@ -31,9 +31,9 @@ Fecha de inicio: 2026-12-17.
 - [x] `docs/OPERACION.md` (runbook de despliegue, rollback, recuperación y verificación).
 - [x] `CHANGELOG.md` y `docs/handoffs/` (protocolo de continuidad).
 
-**Evidencia de cierre:** documentación revisada y enlazada desde `README.md`; commit de la fase en la bitácora.
+**Evidencia de cierre:** documentación revisada y enlazada desde `README.md`; commit `94d5242` (F0) y cierre documental en el commit de cierre de F1.
 
-## Fase 1 · Privacidad, seguridad y accesibilidad crítica
+## Fase 1 · Privacidad, seguridad y accesibilidad crítica — ✅ Completada (2026-12-17, commit `75dd5bd`)
 
 **Objetivo:** cerrar los hallazgos de riesgo irreversible y las barreras de accesibilidad detectadas por axe-core antes de seguir agregando funciones.
 
@@ -48,7 +48,11 @@ Fecha de inicio: 2026-12-17.
 - [x] Ejecutar `axe-core` en `index.html` y `cv.html` y registrar resultado (0 violaciones críticas/serias; idealmente 0 violaciones).
 - [x] Confirmar que no hay credenciales/secretos en el repositorio.
 
-**Evidencia de cierre:** `axe-core` sobre la versión publicada, verificación de `repos_list.json` → 404 y captura/registro en `docs/AUDITORIA_PLAYBOOK.md` + bitácora.
+**Evidencia de cierre:**
+- `axe-core 4.10.2` sobre el sitio publicado: **0 violaciones** en `index.html` (42 pases) y **0 violaciones** en `cv.html` (24 pases).
+- `https://ecapdevilla.github.io/portafolio-ecapdevilla/repos_list.json` → **HTTP 404**.
+- Filtro de proyectos en vivo: "Reservas y comunidad" muestra 2 tarjetas y marca `aria-pressed="true"`; "Todos" restaura 18.
+- Portada publicada con `role="group"`, `aria-pressed`, contraste actualizado (`#15803d`, `#57677f`), `<nav class="hero-socials">` y `<aside class="floating-tools">`.
 
 ## Fase 2 · Verificación automática y CI (pendiente)
 
@@ -90,8 +94,9 @@ Fecha de inicio: 2026-12-17.
 
 | Fecha | Fase | Hito | Commit | Evidencia |
 |---|---|---|---|---|
-| 2026-12-17 | F0 | Documentación base, ADR, licencia, operación y reglas para agentes | (se registra al cerrar F0) | Archivos `README.md`, `AGENTS.md`, `docs/`, `LICENSE`, `CHANGELOG.md` |
-| 2026-12-17 | F1 | Privacidad y accesibilidad corregidas | (se registra al cerrar F1) | `repos_list.json` eliminado; axe-core y verificación en vivo |
+| 2026-12-17 | F0 | Documentación base, ADR-001, licencia, operación, auditoría y reglas para agentes | `94d5242` | `README.md`, `AGENTS.md`, `LICENSE`, `.gitignore`, `.editorconfig`, `docs/`, `CHANGELOG.md` |
+| 2026-12-17 | F1 | Privacidad y accesibilidad corregidas; `repos_list.json` eliminado | `75dd5bd` | axe publicado: 0 violaciones en index (42 pases) y cv (24 pases); `repos_list.json` 404; filtros con `aria-pressed` operativos |
+| 2026-12-17 | F0–F1 | Cierre documental de fases y actualización de bitácora | (este commit) | `docs/PLAN_FASES.md`, `docs/AUDITORIA_PLAYBOOK.md`, `docs/handoffs/` actualizados |
 
 ## Riesgos abiertos y notas
 - La dependencia de Google Fonts es el único tercero en tiempo de ejecución (Fase 3).

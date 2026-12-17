@@ -56,11 +56,11 @@ Dimensiones no aplicables (4): D6, D8, D9 y D13 (máximo aplicable 4 × 11 = 44)
 - **Rendimiento (navegador, 2026-12-17):** `responseStart` 151 ms, DOMContentLoaded 372 ms, FCP/LCP 408 ms, CLS 0, 1.067 nodos DOM, 3 scripts inline, 1 hoja de estilos externa (Google Fonts); HTML 98.434 bytes sin comprimir → 22,5 KB gzip (`Cache-Control: max-age=600`, HSTS activo).
 - **Accesibilidad antes (axe-core 4.10.2):** 1 violación crítica (`aria-required-children` en `#filters`), 2 serias de contraste (`.stack-label`, `.wa-fab-label`), 1 moderada (`region` en `.wa-fab`), 1 incompleta (`aria-prohibited-attr` en `.hero-socials`); 41 pases.
 
-## 5. Evidencia tras Fase 1
+## 5. Evidencia tras Fase 1 (commits `94d5242` y `75dd5bd`)
 
-- **axe-core 4.10.2 sobre `index.html`:** **0 violaciones** · 42 pases · 1 resultado incompleto (contraste sobre gradientes, verificado manualmente: textos sobre controles ≥ 4,5:1 y capa oscura añadida a portadas de proyectos).
-- **axe-core 4.10.2 sobre `cv.html`:** **0 violaciones** · 24 pases · 0 incompletos.
-- **Privacidad:** `repos_list.json` eliminado del repositorio y del sitio publicado (HTTP 404 verificado).
+- **axe-core 4.10.2 sobre `index.html` publicado:** **0 violaciones** · 42 pases · 1 resultado incompleto (contraste sobre gradientes, verificado manualmente: textos sobre controles ≥ 4,5:1 y capa oscura añadida a portadas de proyectos).
+- **axe-core 4.10.2 sobre `cv.html` publicado:** **0 violaciones** · 24 pases · 0 incompletos.
+- **Privacidad:** `repos_list.json` eliminado del repositorio y del sitio publicado (HTTP 404 verificado en producción).
 - **Funcionalidad:** filtro de proyectos (Todos 18 / Educación e IA 8 con `aria-pressed` correcto), menú móvil, navegación, sin errores de consola; escritorio 1440 px y móvil 390 px sin desbordes horizontales.
 - **Pendiente de fases siguientes:** CI y verificación automática (F2), presupuesto medido continuo + privacidad de fuentes/analítica/uptime (F3), release etiquetado y reauditoría trimestral (F4).
 
