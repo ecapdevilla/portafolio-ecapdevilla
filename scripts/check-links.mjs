@@ -11,7 +11,7 @@ const failures = [];
 const warnings = [];
 const checks = [];
 
-const pages = ["index.html", "cv.html"];
+const pages = ["index.html", "cv.html", "privacidad.html"];
 
 function getAttr(tag, name) {
   const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i"));

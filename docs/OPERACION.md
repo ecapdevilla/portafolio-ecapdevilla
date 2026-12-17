@@ -6,8 +6,9 @@ Runbook corto para desplegar, verificar, revertir y recuperar el sitio.
 - **Hosting:** GitHub Pages (sitio estático desde la raíz de `main`).
 - **URL:** https://ecapdevilla.github.io/portafolio-ecapdevilla/
 - **Datos:** ninguno en servidor; el contenido vive en `index.html` y `cv.html`.
-- **Dependencias externas:** Google Fonts (CDN). Los enlaces a demos llevan a proyectos independientes en Vercel.
-- **Costo:** $0 (GitHub Pages + repositorio público).
+- **Dependencias externas en runtime:** ninguna de terceros (fuentes Inter y Sora auto-hospedadas en `fonts/`). Los enlaces a demos llevan a proyectos independientes en Vercel que solo se contactan si el visitante hace clic.
+- **Privacidad:** sin cookies, sin formularios, sin analítica de terceros. Política visible en `privacidad.html`. No se publican volcados de API ni metadatos de repositorios privados.
+- **Costo:** $0 (GitHub Pages + repositorio público + GitHub Actions en plan gratuito para repositorio público).
 
 ## Desplegar
 1. Previsualizar en local: `python -m http.server 8790` → `http://127.0.0.1:8790/index.html`.
@@ -40,6 +41,27 @@ Runbook corto para desplegar, verificar, revertir y recuperar el sitio.
 | Enlace de un proyecto no abre | Demo de Vercel caída o renombrada | Verificar en incógnito; actualizar URL en `PROJECTS` o retirar la tarjeta |
 | Fuentes con aspecto distinto | CDN de Google Fonts no disponible | Fallback del sistema definido en CSS; no bloquea la página |
 | PDF del CV desactualizado | No se regeneró tras editar `cv.html` | Ejecutar el comando de README y publicar el PDF nuevo |
+
+## Monitoreo automático
+
+- **Calidad (cada push/PR):** `.github/workflows/quality.yml` — HTML, enlaces internos, secretos, axe + interacciones + móvil, presupuesto de rendimiento y enlaces externos. Un fallo bloquea la señal de calidad del commit; los reportes quedan como artefacto `reportes-calidad` (14 días).
+- **Producción y enlaces (diario 11:00 UTC / 06:00 Colombia y manual):** `.github/workflows/monitor.yml` ejecuta `npm run check:prod` y `npm run check:links:external`.
+  - Si todo está OK: escribe resumen en la ejecución y cierra los issues abiertos con etiqueta `monitor`.
+  - Si algo falla: abre un issue nuevo (o comenta el existente) con etiqueta `monitor`, el detalle de qué falló y el enlace a la ejecución; la ejecución termina en rojo y GitHub notifica al propietario del repositorio.
+- **Cómo responde el responsable:**
+  1. Abrir el issue `monitor` o la pestaña Actions y leer qué falló (sitio publicado o enlaces externos).
+  2. Si es un enlace de demo caído: verificar en incógnito, actualizar la URL en `PROJECTS` (o retirar la tarjeta si el proyecto ya no existe) y publicar.
+  3. Si es el sitio publicado: revisar el último despliegue de GitHub Pages; si el último commit rompió algo, aplicar rollback (sección anterior) y luego corregir con un PR.
+  4. Cerrar el issue solo cuando la ejecución de monitoreo vuelva a estar verde (el workflow lo cierra automáticamente al restablecerse).
+- **Prueba del chequeo de producción:** `npm run check:prod` local; permite override con `PROD_BASE_URL` para probar escenarios de fallo.
+- **Regresión de privacidad:** `check:prod` exige que `repos_list.json` responda 404; si alguna vez vuelve a publicarse, el monitoreo falla y abre issue.
+
+## Política de mantenimiento y dependencias
+
+- **Revisión trimestral:** ejecutar `npm outdated` y `npm audit`; actualizar `html-validate`, `playwright` y `axe-core` en una rama con `npm run verify` + CI en verde; revisar enlaces, CV, foto y el scorecard de `docs/AUDITORIA_PLAYBOOK.md`.
+- **Fuentes:** las copias WOFF2 de Inter y Sora están fijadas en `fonts/` (SIL OFL); si se actualizan, reemplazar archivos y volver a medir CLS/peso.
+- **Dependencias de runtime:** el sitio no debe incorporar librerías de terceros sin ADR y actualización de `privacidad.html`.
+- **Analítica:** descartada por privacidad (sin cookies ni terceros). Si se decide medir tráfico, evaluar GoatCounter o Plausible y actualizar `privacidad.html` antes de publicar.
 
 ## Contacto y responsables
 - Responsable del repositorio y soporte: Estiben Rafael Capdevilla Pacheco — estiben.capdevilla@gmail.com.

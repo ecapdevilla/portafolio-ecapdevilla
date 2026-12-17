@@ -1,0 +1,74 @@
+name: Monitoreo de producción y enlaces
+
+on:
+  schedule:
+    # Diario 11:00 UTC (06:00 Colombia)
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    name: Disponibilidad, privacidad y enlaces externos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Verificar sitio publicado (uptime, recursos y regresión de privacidad)
+        id: prod
+        continue-on-error: true
+        run: npm run check:prod
+      - name: Verificar enlaces externos (18 demos y perfiles)
+        id: links
+        continue-on-error: true
+        run: npm run check:links:external
+      - name: Alertar o cerrar incidencia de monitoreo
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          PROD_RESULT: ${{ steps.prod.outcome }}
+          LINKS_RESULT: ${{ steps.links.outcome }}
+        with:
+          script: |
+            const prod = process.env.PROD_RESULT;
+            const links = process.env.LINKS_RESULT;
+            const ok = prod === 'success' && links === 'success';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'monitor', per_page: 10
+            });
+            if (ok) {
+              core.summary.addRaw('✅ Producción y enlaces externos OK.').write();
+              for (const issue of issues) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number,
+                  body: `✅ Monitoreo restablecido correctamente.\n\n- Sitio publicado: OK\n- Enlaces externos: OK\n- Ejecución: ${runUrl}`
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed'
+                });
+              }
+            } else {
+              const body = `⚠️ El monitoreo automático detectó fallos.\n\n- Sitio publicado: **${prod}**\n- Enlaces externos: **${links}**\n\nRevisa la ejecución: ${runUrl}\n\nRunbook: docs/OPERACION.md (sección Monitoreo).`;
+              core.summary.addRaw(`❌ Fallo de monitoreo (sitio: ${prod}, enlaces: ${links}).`).write();
+              if (issues.length) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner, repo: context.repo.repo, issue_number: issues[0].number, body
+                });
+              } else {
+                await github.rest.issues.create({
+                  owner: context.repo.owner, repo: context.repo.repo, labels: ['monitor'],
+                  title: 'Monitoreo: fallo detectado en producción o enlaces externos', body
+                });
+              }
+              core.setFailed('Monitoreo con fallos: revisa el issue abierto y la ejecución.');
+            }

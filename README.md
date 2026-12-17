@@ -14,6 +14,7 @@ Sitio personal estático que presenta el perfil profesional, 18 proyectos desple
 ```
 index.html                  Página principal (HTML + CSS + JS embebidos)
 cv.html                     Hoja de vida web imprimible (fuente del PDF)
+privacidad.html             Política de privacidad (sin cookies ni analítica de terceros)
 HV_Estiben_Capdevilla.pdf   Hoja de vida en PDF (generada desde cv.html)
 foto-perfil.jpg             Fotografía profesional optimizada (640×640)
 fonts/                      Fuentes Inter y Sora auto-hospedadas (WOFF2 variable, SIL OFL)
@@ -84,10 +85,12 @@ Buscar en `index.html` el número `573023233326` (enlaces `wa.me`), el correo `e
 
 ## Presupuestos y criterios de calidad
 
-- **Rendimiento (medido 2026-12-17):** LCP/FCP ~0,41 s, TTFB ~151 ms, CLS 0, HTML 22,5 KB gzip, imagen 53 KB. Presupuesto objetivo: LCP < 1,5 s en 4G, CLS < 0,05, peso inicial < 250 KB.
-- **Accesibilidad:** objetivo WCAG 2.2 AA en flujos críticos; `axe-core` sin violaciones críticas ni serias antes de publicar. Evidencia en `docs/AUDITORIA_PLAYBOOK.md`.
-- **Privacidad:** no publicar credenciales, volcados de API ni metadatos de repositorios privados. Los datos de contacto son profesionales y voluntarios. Sin cookies ni analítica de terceros por ahora.
+- **Rendimiento (presupuesto en `budgets.json`, medido 2026-12-17):** LCP ~0,48 s (objetivo < 1,5 s real; gate CI ≤ 2,5 s), CLS **0** (≤ 0,05), FCP ~0,48 s, TTFB ~12 ms local, HTML 97 KB sin comprimir / ~22,6 KB gzip, peso inicial local **221,2 KB** (HTML + imagen + 2 fuentes WOFF2; límite 250 KB), DOM 1.068 nodos (límite 2.000). Medición reproducible: `npm run check:perf`.
+- **Accesibilidad:** objetivo WCAG 2.2 AA en flujos críticos; gate `axe-core` en CI con **0 violaciones** permitidas (`budgets.json`). Evidencia en `artifacts/a11y-report.json` (CI) y `docs/AUDITORIA_PLAYBOOK.md`.
+- **Privacidad:** sitio estático sin cookies, sin formularios, sin analítica de terceros y sin solicitudes a terceros en tiempo de ejecución. No publicar credenciales, volcados de API ni metadatos de repositorios privados. Política visible en `privacidad.html`. El monitoreo de producción incluye una verificación de regresión que exige `repos_list.json` → HTTP 404.
+- **Analítica:** descartada por privacidad (decisión documentada en ADR-001 y `docs/OPERACION.md`); si se requiere medición de conversiones, usar GoatCounter/Plausible y actualizar `privacidad.html`.
 - **Dependencias externas en tiempo de ejecución:** ninguna de terceros (fuentes auto-hospedadas). Los enlaces `target="_blank"` siempre llevan `rel="noopener"`.
+- **Mantenimiento de dependencias de desarrollo (política):** revisión trimestral con `npm outdated` / `npm audit`; actualizar `html-validate`, `playwright` y `axe-core` en una rama con `npm run verify` + CI en verde; no añadir dependencias de runtime sin ADR.
 
 ## Calidad y verificación automática
 
@@ -106,9 +109,10 @@ npm run verify         # ejecuta todas las verificaciones locales
 | `npm run check:secrets` | Patrones de claves/tokens/contraseñas en el repo | `scripts/check-secrets.mjs` |
 | `npm run check:a11y` | `axe-core` en `index.html` y `cv.html`, filtros, consola y móvil 390 px | Playwright + axe-core |
 | `npm run check:perf` | LCP, CLS, peso inicial local y nodos DOM contra `budgets.json` | Playwright |
+| `npm run check:prod` | Uptime del sitio publicado, recursos, fuentes y regresión de privacidad (`repos_list.json` debe ser 404) | `scripts/check-prod.mjs` |
 
 - **CI:** `.github/workflows/quality.yml` corre en cada `push` a `main`, `pull_request` y ejecución manual (3 jobs: calidad estática, accesibilidad/rendimiento y enlaces externos). Los reportes quedan como artefacto `reportes-calidad` (14 días).
-- **Chequeo programado:** `.github/workflows/links-weekly.yml` verifica cada lunes los enlaces externos (demos y perfiles).
+- **Monitoreo programado:** `.github/workflows/monitor.yml` se ejecuta a diario (11:00 UTC / 06:00 Colombia) y bajo demanda: verifica producción y enlaces externos; si algo falla abre o comenta un issue con la etiqueta `monitor` y marca la ejecución en rojo (GitHub notifica al propietario); cuando todo vuelve a estar OK, comenta y cierra el issue automáticamente. Runbook en `docs/OPERACION.md`.
 - **Navegador local:** si Playwright no encuentra Chromium instalado, usa `PW_CHANNEL=chrome npm run check:a11y` (o `npx playwright install chromium`).
 - **Evidencia:** `artifacts/a11y-report.json` y `artifacts/perf-report.json` (ignorados por Git, se publican como artefacto en CI).
 

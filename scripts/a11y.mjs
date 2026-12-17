@@ -16,7 +16,7 @@ const report = { generatedAt: new Date().toISOString(), url, pages: {}, interact
 let failed = false;
 
 try {
-  for (const pageName of ["index.html", "cv.html"]) {
+  for (const pageName of ["index.html", "cv.html", "privacidad.html"]) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     const errors = [];

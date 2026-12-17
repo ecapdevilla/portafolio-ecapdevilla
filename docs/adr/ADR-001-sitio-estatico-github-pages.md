@@ -20,3 +20,10 @@ Mantener un sitio estático con `index.html` + `cv.html` + recursos locales, des
 - **Negativas / deuda aceptada:** CSS/JS inline (~98 KB sin comprimir, 22,5 KB gzip) poco cacheables por separado; dependencia de un CDN externo de fuentes; contenido editado a mano en `index.html`.
 - **Cómo se revierte o evoluciona:** si el sitio crece a varias páginas o blog, migrar a un generador estático manteniendo el mismo dominio o redirecciones; separar `styles.css`/`app.js` con hashes de contenido si el presupuesto de rendimiento lo exige.
 - **Métricas para revisar la decisión:** LCP < 1,5 s, CLS < 0,05, peso inicial < 250 KB, accesibilidad WCAG 2.2 AA sin violaciones críticas/serias y frecuencia de actualización de proyectos.
+
+## Actualización — Fase 3 (2026-12-17)
+
+- **Fuentes:** se descartó la carga desde el CDN de Google Fonts. Inter y Sora (WOFF2 variable, subconjunto latino, SIL OFL) se auto-hospedan en `fonts/` con `preload` y `font-display: optional`. Resultado medido: **CLS 0** (antes 0,176 por intercambio de fuentes), **0 solicitudes a terceros** en tiempo de ejecución y coherencia con la política de privacidad.
+- **CSS/JS inline:** se mantiene el enfoque de un solo `index.html` (22,6 KB gzip) para eliminar solicitudes críticas adicionales; el presupuesto de peso local queda en 221,2 KB (incluye HTML, imagen y ambas fuentes), dentro del límite de 250 KB. Si el sitio crece a varias páginas se reevaluará separar `styles.css`/`app.js` con hash de contenido.
+- **Terceros en runtime:** ninguno. Los enlaces externos (demos, GitHub, LinkedIn, WhatsApp) solo se contactan si el visitante decide abrirlos.
+- **Decisión de analítica:** se omite analítica de terceros para no instalar cookies ni rastreadores; el monitoreo técnico se cubre con GitHub Actions (`monitor.yml`). Si en el futuro se requiere medir conversiones, se hará con una solución privacy-friendly (GoatCounter/Plausible) actualizando `privacidad.html`.

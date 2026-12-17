@@ -2,15 +2,21 @@
   "name": "portafolio-ecapdevilla",
   "version": "1.0.0",
   "private": true,
-  "description": "Portafolio profesional estático de Estiben Rafael Capdevilla Pacheco con verificación automática de calidad (HTML, enlaces, accesibilidad y presupuesto de rendimiento).",
+  "description": "Portafolio profesional estático de Estiben Rafael Capdevilla Pacheco con verificación automática de calidad (HTML, enlaces, accesibilidad, rendimiento, privacidad y monitoreo).",
+  "author": "Estiben Rafael Capdevilla Pacheco",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "serve": "node scripts/serve.mjs",
-    "check:html": "html-validate index.html cv.html",
+    "check:html": "html-validate index.html cv.html privacidad.html",
     "check:links": "node scripts/check-links.mjs",
     "check:links:external": "node scripts/check-links.mjs --external",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:a11y": "node scripts/a11y.mjs",
     "check:perf": "node scripts/perf-budget.mjs",
+    "check:prod": "node scripts/check-prod.mjs",
     "verify": "npm run check:html && npm run check:links && npm run check:secrets && npm run check:a11y && npm run check:perf"
   },
   "devDependencies": {
