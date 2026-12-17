@@ -1,70 +1,77 @@
 # Auditoría Playbook v2 — Portafolio profesional
 
 - **Proyecto:** `ecapdevilla/portafolio-ecapdevilla` · https://ecapdevilla.github.io/portafolio-ecapdevilla/
-- **Fecha de auditoría:** 2026-12-17
+- **Fecha de auditoría inicial:** 2026-12-17
+- **Reauditoría de cierre:** 2026-12-17 (tras Fases 0–4)
 - **Marco:** Playbook de Desarrollo de Software de Alto Nivel v2, Parte 4 (15 dimensiones, escala 0–4).
 - **Nivel del proyecto:** **Nivel 1 — MVP / pequeño** (sitio estático público, sin autenticación ni base de datos; impacto bajo ante fallos; contacto profesional voluntario).
-- **Alcance:** repositorio, sitio publicado, recursos, enlaces a 18 demos, accesibilidad y rendimiento.
+- **Alcance:** repositorio, sitio publicado, recursos, enlaces a 18 demos, accesibilidad, rendimiento, privacidad y operación.
 
 ## 1. Resultado global
 
 | Momento | Puntaje | Ajustado | Estado playbook |
 |---|---|---:|---|
 | Línea base (inicio 2026-12-17) | 16 / 44 aplicables | **36,4 %** | Básico con deuda riesgosa (31–60 %) |
-| Tras Fases 0 y 1 | 25 / 44 aplicables | **56,8 %** | Básico con deuda riesgosa → avanzando a sólido con Fase 2 |
+| Cierre Fases 0–1 | 25 / 44 aplicables | **56,8 %** | Básico con deuda riesgosa |
+| **Cierre Fases 0–4 (release v1.0.0)** | **32 / 44 aplicables** | **72,7 %** | **Sólido (61–80 %)** |
 
 Dimensiones no aplicables (4): D6, D8, D9 y D13 (máximo aplicable 4 × 11 = 44).
 
-## 2. Scorecard (15 dimensiones)
+## 2. Scorecard final (15 dimensiones)
 
-| # | Dimensión | Base | Tras F0–F1 | Evidencia observada | Brecha / acción |
-|---|---|---:|---:|---|---|
-| D1 | Requisitos y trazabilidad | 1 | 2 | Plan de fases con criterios de salida, README con alcance y presupuestos | Requisitos funcionales numerados y matriz req↔verificación (F2) |
-| D2 | Diseño y arquitectura | 1 | 2 | ADR-001 documenta stack estático, alternativas y consecuencias | Separar CSS/JS o justificar inline con presupuesto (F3) |
-| D3 | Código y control de versiones | 2 | 3 | Git con historial claro, `main`, borrado de `repos_list.json`, `.gitignore`, `.editorconfig`, `LICENSE`, README/AGENTS | Sin lint/formato automatizado ni tags (F2/F4) |
-| D4 | Pruebas y verificación | 1 | 1 | Verificación manual + axe-core puntual; sin suite automatizada | Suite/gates en CI y chequeo de enlaces (F2) |
-| D5 | CI/CD, releases y entornos | 2 | 2 | Deploy automático GitHub Pages reproducible y verificado; runbook de rollback en `docs/OPERACION.md` | Pipeline CI con gates, previews, tags y changelog (F2/F4) |
-| D6 | Errores y resiliencia | N/A | N/A | Sin backend ni APIs; Google Fonts con fallback del sistema | N/A justificado |
-| D7 | Observabilidad y operación | 1 | 1 | Sin errores de consola; operación documentada; sin analítica ni uptime | Analítica privacy-friendly y monitoreo (F3) |
-| D8 | Datos, migraciones y calidad | N/A | N/A | Sin base de datos ni migraciones; contenido estático versionado | N/A justificado |
-| D9 | Integraciones y contratos | N/A | N/A | Solo enlaces salientes y deep links (WhatsApp/correo) | N/A justificado; chequeo de enlaces en F2 |
-| D10 | Seguridad, privacidad y cumplimiento | 2 | 3 | HTTPS+HSTS, 0 secretos, `noopener` 100 %; `repos_list.json` eliminado del sitio (metadata de 2 repos privados); LICENSE y reglas de agentes | Historial Git conserva el archivo (purga opcional con aprobación); Google Fonts CDN; aviso de privacidad si se añade analítica (F3) |
-| D11 | UX y accesibilidad | 2 | 3 | Responsive 360–1440 px, skip link, contraste corregido, landmarks y ARIA corregidos; **axe-core: 0 violaciones** en index (42 pases) y cv (24 pases) | Pruebas con usuarios/lector de pantalla y auditoría periódica (F2+) |
-| D12 | Rendimiento, escalabilidad y FinOps | 3 | 3 | FCP/LCP ~0,41 s, TTFB ~151 ms, CLS 0, HTML 22,5 KB gzip, imagen 53 KB, 1.067 nodos DOM, costo $0; presupuesto escrito en README | Medición continua y decisión sobre fuentes/caché (F3) |
-| D13 | Backups y recuperación (DR) | N/A | N/A | Sin datos en servidor; repo en GitHub + clon local; recuperación documentada en `docs/OPERACION.md` | N/A justificado; ensayo de recuperación en F4 |
-| D14 | Documentación, contexto y agentes IA | 0 | 3 | `README.md`, `AGENTS.md`, `docs/PLAN_FASES.md`, `docs/OPERACION.md`, ADR-001, `CHANGELOG.md`, handoff y este informe | Scripts automáticos de verificación y banco de evaluación de agentes (F2/F4) |
-| D15 | Mantenimiento, soporte y ciclo de vida | 1 | 2 | Responsable y contacto definidos; runbook de incidentes; política de revisión trimestral | Chequeo automático de enlaces, política de dependencias y release etiquetado (F2/F4) |
+| # | Dimensión | Base | F0–F1 | **Final** | Evidencia observada | Brecha / acción |
+|---|---|---:|---:|---:|---|---|
+| D1 | Requisitos y trazabilidad | 1 | 2 | **3** | Plan de fases con criterios de salida y bitácora; presupuestos en `budgets.json`; gates de CI por requisito | Matriz formal req↔test para cambios futuros (plantilla PR) |
+| D2 | Diseño y arquitectura | 1 | 2 | **3** | ADR-001 actualizado (estático, fuentes auto-hospedadas, CSS/JS inline justificado con medición) | Reevaluar separación CSS/JS solo si el sitio crece |
+| D3 | Código y control de versiones | 2 | 3 | **3** | Git con commits por fase, `main`, `html-validate` en CI, `.editorconfig`, `.gitignore`, LICENSE, repo limpio sin volcados | Sin ramas protegidas ni revisión obligatoria (proyecto unipersonal) |
+| D4 | Pruebas y verificación | 1 | 1 | **3** | Suite automática: HTML, enlaces internos/externos, secretos, axe (3 páginas), interacciones, móvil 390 px y presupuesto de rendimiento; gates en CI | Sin pruebas unitarias (no hay lógica de servidor); ampliar casos si crece el JS |
+| D5 | CI/CD, releases y entorno | 2 | 2 | **3** | `quality.yml` verde en `main` (3 jobs); deploy automático GitHub Pages; rollback ensayado y documentado; release `v1.0.0` etiquetado + CHANGELOG | Sin entorno staging/preview (N/A en GitHub Pages; se previsualiza en local) |
+| D6 | Errores y resiliencia | N/A | N/A | **N/A** | Sin backend ni APIs; sin solicitudes a terceros en runtime; fuentes locales con fallback del sistema | N/A justificado |
+| D7 | Observabilidad y operación | 1 | 1 | **3** | `monitor.yml` diario: uptime de producción, recursos, fuentes, regresión de privacidad y 18 enlaces externos; alerta por issue + notificación; artifacts de calidad en CI; runbook en `docs/OPERACION.md` | Sin analítica de tráfico por decisión de privacidad (ADR-001); sin SLO formal (Nivel 1) |
+| D8 | Datos, migraciones y calidad | N/A | N/A | **N/A** | Sin base de datos ni migraciones; contenido estático versionado | N/A justificado |
+| D9 | Integraciones y contratos | N/A | N/A | **N/A** | Solo enlaces salientes y deep links (WhatsApp/correo); chequeo automático de enlaces | N/A justificado |
+| D10 | Seguridad, privacidad y cumplimiento | 2 | 3 | **4** | `repos_list.json` eliminado (404 verificado y vigilado en monitoreo); HTTPS/HSTS; 0 secretos con escaneo en CI; 0 terceros en runtime (fuentes locales); `privacidad.html`; LICENSE; `noopener` 100 % | Revisión legal formal solo si se añaden formularios/analítica (nota del playbook) |
+| D11 | UX y accesibilidad | 2 | 3 | **3** | axe-core 4.14: **0 violaciones** en index (42 pases), cv (24) y privacidad (23); contraste AA en controles; filtros con `aria-pressed`; móvil 390 px sin desbordes | Sin pruebas con lectores de pantalla ni usuarios reales (revisión trimestral) |
+| D12 | Rendimiento, escalabilidad y FinOps | 3 | 3 | **3** | Presupuesto en `budgets.json` y gate en CI; LCP ~0,48 s, CLS 0, FCP ~0,48 s, payload local 221,2 KB, DOM 1.068; costo $0; fuentes auto-hospedadas | Decisión CSS/JS inline revisable si crece el contenido |
+| D13 | Backups y recuperación (DR) | N/A | N/A | **N/A** | Sin datos en servidor; código en GitHub + clon local; recuperación documentada en `docs/OPERACION.md`; rollback ensayado en GitHub Pages | N/A justificado |
+| D14 | Documentación, contexto y agentes IA | 0 | 3 | **3** | README reproducible, AGENTS.md, ADR, plan de fases, auditoría, operación, CHANGELOG, plantillas PR/issue, handoffs, scripts `npm run verify` | Sin banco de evaluación formal de agentes (F4 futuro si se trabaja con varios modelos) |
+| D15 | Mantenimiento, soporte y ciclo de vida | 1 | 2 | **3** | Release `v1.0.0` etiquetado, CHANGELOG, monitoreo diario de enlaces/producción, política de dependencias y revisión trimestral, runbook de incidentes | SLA formal no aplica a Nivel 1; auditoría trimestral agendada |
 
-## 3. Hallazgos prioritarios y estado
+## 3. Hallazgos prioritarios y estado final
 
-| # | Hallazgo | Severidad | Estado tras Fase 1 | Evidencia |
+| # | Hallazgo | Severidad | Estado | Evidencia |
 |---|---|---|---|---|
-| 1 | `repos_list.json` público con volcado de API (incluía metadata de 2 repositorios privados) | Crítica (privacidad) | **Corregido** | Archivo eliminado del repo; verificación HTTP 404 en producción |
-| 2 | `#filters` con `role="tablist"` sin hijos `role="tab"` | Crítica (accesibilidad) | **Corregido** | Cambiado a `role="group"` + `aria-pressed`; axe sin violaciones |
-| 3 | Contraste insuficiente en `.stack-label` (3,09:1), `.wa-fab-label` y botones verdes (3,3:1) | Seria | **Corregido** | `.stack-label` #57677f (5,75:1); verde #15803d (5,02:1); gradiente primario #1d4ed8→#4338ca (≥6,7:1) |
-| 4 | FAB fuera de landmark; `aria-label` en `<div>` sin rol | Moderada | **Corregido** | `<aside aria-label="Acciones rápidas…">`; `<nav class="hero-socials" aria-label="Redes y contacto directo">` |
-| 5 | 7 botones sin `type="button"` y `cv.html` sin metadatos/dimensiones | Menor | **Corregido** | 0 botones sin `type`; `cv.html` con description, OG, `<main>`, dimensiones |
-| 6 | Cero documentación del repositorio | Crítica (proceso) | **Corregido** | Fase 0: README, AGENTS, ADR, operación, changelog, handoff |
-| 7 | Sin CI, pruebas automáticas ni chequeo de enlaces | Alta | **Pendiente (Fase 2)** | Planificado en `docs/PLAN_FASES.md` |
-| 8 | Sin analítica ni monitoreo de disponibilidad | Media | **Pendiente (Fase 3)** | Planificado en `docs/PLAN_FASES.md` |
+| 1 | `repos_list.json` público con metadata de 2 repositorios privados | Crítica (privacidad) | **Corregido y vigilado** | Eliminado del repo; HTTP 404 verificado en producción y exigido por `check:prod` / monitoreo diario |
+| 2 | `#filters` con `role="tablist"` sin hijos `role="tab"` | Crítica (accesibilidad) | **Corregido** | `role="group"` + `aria-pressed`; axe 0 violaciones en CI |
+| 3 | Contraste insuficiente en `.stack-label`, `.wa-fab-label` y botones verdes | Seria | **Corregido** | `#57677f` (5,75:1); verde `#15803d` (5,02:1); gradiente `#1d4ed8→#4338ca` (≥6,7:1) |
+| 4 | FAB fuera de landmark; `aria-label` en `<div>` sin rol; `label-content-name-mismatch` | Crítica/Serias | **Corregido** | `<aside aria-label="Acciones rápidas…">`, `<nav class="hero-socials">`, etiquetas alineadas con texto visible (axe 4.14) |
+| 5 | 7 botones sin `type="button"`, `cv.html` sin metadatos/dimensiones y BOM UTF-8 | Menor/Media | **Corregido** | `html-validate` y auditoría estática en 0 fallos; BOM eliminado |
+| 6 | Cero documentación del repositorio | Crítica (proceso) | **Corregido** | README, AGENTS, ADR, plan de fases, operación, CHANGELOG, handoffs |
+| 7 | Sin CI, pruebas automáticas ni chequeo de enlaces | Alta | **Corregido** | `quality.yml` verde (run 50172326945 y posteriores); `monitor.yml` diario verde (run 50173491532) |
+| 8 | Sin monitoreo de disponibilidad ni alertas | Media | **Corregido** | Monitor diario con issues `monitor`, notificación y cierre automático; `check:prod` 9/9 OK y fallo simulado detectado (exit 1) |
+| 9 | CLS 0,176 por intercambio de fuentes y dependencia de Google Fonts | Media | **Corregido** | Fuentes auto-hospedadas con `preload` + `font-display: optional`: CLS 0, 0 terceros en runtime |
+| 10 | Sin aviso de privacidad | Media | **Corregido** | `privacidad.html` enlazada en footer; monitoreo de privacidad |
+| 11 | Vulnerabilidad moderada en dependencia de desarrollo (`minimatch` vía `glob` de `html-validate`) | Baja | **Aceptada y documentada** | Solo afecta herramientas de desarrollo (no se publica ni ejecuta en runtime); revisar/actualizar en revisión trimestral (`npm audit`) |
 
-## 4. Evidencia técnica de la línea base
+## 4. Evidencia técnica de línea base (antes)
 
 - **Repositorio:** 9 commits en `main`, sin tags ni ramas; sin README/AGENTS/LICENSE/CI/tests; `repos_list.json` (162 KB, 26 entradas, 2 privadas) sin uso en el código.
-- **HTML/SEO (index):** 1 H1, 7 H2, 19 H3, sin saltos de jerarquía; title, meta description, canonical, Open Graph, Twitter Card y 2 bloques JSON-LD; 49 enlaces, 0 sin texto accesible, 0 `target="_blank"` sin `noopener`; 21 anclas internas con destino válido; imagen con `alt`, `width`/`height` y `fetchpriority="high"`; sin IDs duplicados.
-- **Enlaces y recursos:** index, cv, foto, PDF y los 18 proyectos responden; `repos_list.json` respondía 200 antes de la corrección.
-- **Rendimiento (navegador, 2026-12-17):** `responseStart` 151 ms, DOMContentLoaded 372 ms, FCP/LCP 408 ms, CLS 0, 1.067 nodos DOM, 3 scripts inline, 1 hoja de estilos externa (Google Fonts); HTML 98.434 bytes sin comprimir → 22,5 KB gzip (`Cache-Control: max-age=600`, HSTS activo).
+- **HTML/SEO (index):** 1 H1, 7 H2, 19 H3, sin saltos de jerarquía; title, meta description, canonical, Open Graph, Twitter Card y 2 bloques JSON-LD; 49 enlaces, 0 sin texto accesible, 0 `target="_blank"` sin `noopener`; 21 anclas internas válidas; imagen con `alt`, `width`/`height` y `fetchpriority="high"`; sin IDs duplicados.
+- **Rendimiento (navegador, 2026-12-17):** `responseStart` 151 ms, DOMContentLoaded 372 ms, FCP/LCP 408 ms (sin detectar CLS tardío), 1.067 nodos DOM; HTML 98.434 bytes sin comprimir → 22,5 KB gzip; `Cache-Control: max-age=600`, HSTS activo.
 - **Accesibilidad antes (axe-core 4.10.2):** 1 violación crítica (`aria-required-children` en `#filters`), 2 serias de contraste (`.stack-label`, `.wa-fab-label`), 1 moderada (`region` en `.wa-fab`), 1 incompleta (`aria-prohibited-attr` en `.hero-socials`); 41 pases.
 
-## 5. Evidencia tras Fase 1 (commits `94d5242` y `75dd5bd`)
+## 5. Evidencia final (Fases 0–4)
 
-- **axe-core 4.10.2 sobre `index.html` publicado:** **0 violaciones** · 42 pases · 1 resultado incompleto (contraste sobre gradientes, verificado manualmente: textos sobre controles ≥ 4,5:1 y capa oscura añadida a portadas de proyectos).
-- **axe-core 4.10.2 sobre `cv.html` publicado:** **0 violaciones** · 24 pases · 0 incompletos.
-- **Privacidad:** `repos_list.json` eliminado del repositorio y del sitio publicado (HTTP 404 verificado en producción).
-- **Funcionalidad:** filtro de proyectos (Todos 18 / Educación e IA 8 con `aria-pressed` correcto), menú móvil, navegación, sin errores de consola; escritorio 1440 px y móvil 390 px sin desbordes horizontales.
-- **Pendiente de fases siguientes:** CI y verificación automática (F2), presupuesto medido continuo + privacidad de fuentes/analítica/uptime (F3), release etiquetado y reauditoría trimestral (F4).
+- **Accesibilidad (`axe-core` 4.14.1, CI y local):** 0 violaciones en `index.html` (42 pases), `cv.html` (24 pases) y `privacidad.html` (23 pases); 1 resultado incompleto por contraste sobre gradientes, revisado manualmente (textos ≥ 4,5:1 y capa oscura en portadas). Interacciones: filtro “Reservas y comunidad” = 2 tarjetas y “Todos” = 18; móvil 390 px sin desbordes; 0 errores de consola.
+- **Rendimiento (local, navegador real, `npm run check:perf`):** TTFB 12 ms, DCL 189 ms, FCP 484 ms, LCP 484 ms, CLS 0, HTML 97,1 KB + recursos locales 124,1 KB = 221,2 KB (incluye ambas fuentes WOFF2), 1.068 nodos DOM. Presupuesto: LCP ≤ 2.500 ms (CI) / objetivo 1,5 s real, CLS ≤ 0,05, peso ≤ 250 KB, DOM ≤ 2.000.
+- **Enlaces:** 35/35 comprobaciones internas OK (anclas, recursos, fuentes, PDF, 18 proyectos, HTTPS, `noopener`); 20 URLs externas: 19 OK + LinkedIn HTTP 999 (aviso anti-bots esperado); `repos_list.json` → 404.
+- **Producción (`npm run check:prod`):** 9/9 OK (home, CV web, privacidad, PDF, foto, 2 fuentes, regresión de privacidad 404, tamaño HTML). Escenario de fallo verificado antes del despliegue de `privacidad.html`: exit 1 señalando el recurso faltante.
+- **CI/CD:** `quality.yml` verde en `main` (run 50172326945 y posteriores); `monitor.yml` ejecutado manualmente con éxito (run 50173491532). Un fallo real de CI (BOM UTF-8 en `index.html`/`cv.html`) fue detectado y corregido en el commit `c10d852`.
+- **Rollback ensayado:** ver bitácora en `docs/PLAN_FASES.md` (commit de prueba publicado → verificado 200 → revert → verificado 404; sitio restaurado).
+- **Release:** etiqueta `v1.0.0` en Git + `CHANGELOG.md`.
 
-## 6. Reauditoría
+## 6. Reauditoría y mejora continua
 
-- Próxima reauditoría completa: al cerrar la Fase 2 (CI) y luego cada trimestre o tras un incidente relevante.
-- Criterio de mejora: llevar el puntaje ajustado a ≥ 61 % (estado “Sólido”) cerrando D4 y D5 con CI/gates y manteniendo D11/D12/D14 en ≥ 3.
+- **Cadencia:** reauditoría trimestral del scorecard (próxima: marzo de 2027) o tras un incidente relevante; revisión mensual de issues `monitor` y del estado de CI.
+- **Criterio de mejora:** mantener el puntaje ajustado en ≥ 72 % y llevar a 4 las dimensiones con brecha (D1, D2, D3, D4, D5, D11, D12, D14, D15) cuando el proyecto lo justifique (por ejemplo, banco de evaluación de agentes, ramas protegidas o pruebas con usuarios reales).
+- **Deuda conocida y aceptada:** dependencia de desarrollo `minimatch` moderada (no runtime); CSS/JS inline (decisión medida); ausencia de analítica de tráfico por privacidad; historial de Git conserva versiones previas de `repos_list.json` (purga opcional con aprobación humana).

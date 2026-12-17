@@ -1,25 +1,43 @@
 # Changelog
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo.
-Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado semántico para releases.
 
-## [1.1.0] — 2026-12-17 · Fases 0 y 1 del plan de madurez
+## [1.0.0] — 2026-12-17 · Release formal (Fases 0–4 del plan de madurez)
+
+Primer release gestionado del portafolio tras la auditoría con el Playbook de Desarrollo de Software de Alto Nivel v2 (Nivel 1 — MVP/pequeño).
 
 ### Añadido
-- Documentación base: `README.md`, `AGENTS.md`, `docs/PLAN_FASES.md`, `docs/AUDITORIA_PLAYBOOK.md`, `docs/OPERACION.md`, ADR-001, `CHANGELOG.md` y handoff inicial.
-- `.gitignore`, `.editorconfig` y `LICENSE` (aviso de autoría).
-- Metadatos y accesibilidad en `cv.html` (`meta description`, Open Graph, `<main>`, dimensiones de imagen, `type="button"`).
+- Portafolio profesional completo: hero con foto y redes, servicios, proceso de trabajo, 18 proyectos desplegados con filtros y destacados, trayectoria, FAQ, contacto, WhatsApp flotante, barra de progreso, botón volver arriba y footer renovado.
+- Hoja de vida web (`cv.html`) y PDF descargable (`HV_Estiben_Capdevilla.pdf`).
+- Página de privacidad (`privacidad.html`) y enlace en el pie de página.
+- Documentación base: `README.md`, `AGENTS.md`, `docs/PLAN_FASES.md`, `docs/AUDITORIA_PLAYBOOK.md`, `docs/OPERACION.md`, ADR-001, `CHANGELOG.md`, `LICENSE` y handoffs.
+- Verificación automática local y en CI: `html-validate`, chequeo de enlaces internos/externos, escaneo de secretos, `axe-core` con Playwright, presupuesto de rendimiento, chequeo de producción y workflow de monitoreo diario con alertas por issue.
+- Presupuesto versionado en `budgets.json`, plantilla de Pull Request e issues.
 
 ### Seguridad y privacidad
-- Eliminado `repos_list.json` del repositorio y del sitio publicado (contenía metadata de 2 repositorios privados).
+- Eliminado `repos_list.json` del repositorio y del sitio publicado (metadata de repositorios privados); el monitoreo verifica que siga respondiendo 404.
+- Fuentes Inter y Sora auto-hospedadas en `fonts/` (WOFF2 variable, SIL OFL): cero solicitudes a terceros en tiempo de ejecución.
+- Sin cookies, sin analítica de terceros y sin formularios; política de privacidad publicada.
+- HTTPS/HSTS de GitHub Pages; 100 % de enlaces externos con `rel="noopener"`; escaneo de secretos en CI.
 
 ### Accesibilidad (WCAG 2.2 AA)
-- `#filters` pasa de `role="tablist"` inválido a `role="group"` con `aria-pressed` en los botones.
-- Contraste corregido en `.stack-label`, `.wa-fab-label`, botones verdes de WhatsApp (`#15803d`, 5,0:1) y gradiente primario (`#1d4ed8 → #4338ca`, ≥6,7:1).
-- Capa oscura en portadas de proyectos para mejorar el contraste del texto blanco sobre gradientes.
-- Botón flotante de WhatsApp y "Volver arriba" dentro de landmark `<aside aria-label="Acciones rápidas">`.
-- Redes del hero en `<nav aria-label="Redes y contacto directo">`.
-- `type="button"` en todos los botones.
+- Filtros migrados de `role="tablist"` inválido a `role="group"` con `aria-pressed`.
+- Contraste corregido en etiquetas, botones de WhatsApp y gradiente primario; capa oscura en portadas de proyectos.
+- Landmarks correctos (`<nav>` para redes, `<aside>` para acciones flotantes), `type="button"` en todos los botones y metadatos/estructura en `cv.html`.
+- `axe-core`: 0 violaciones en `index.html`, `cv.html` y `privacidad.html`; pruebas de filtros, consola y móvil 390 px integradas en CI.
 
-### Versiones anteriores
-- **1.0.0** (2026-12-17): rediseño del portafolio profesional, foto con sonrisa natural, 18 proyectos con filtros y destacados, servicios, proceso, FAQ, contacto, WhatsApp flotante, barra de progreso, botón volver arriba, footer renovado y hoja de vida en PDF.
+### Rendimiento
+- Fuentes auto-hospedadas con `preload` y `font-display: optional`: CLS 0,176 → **0**.
+- Dentro de presupuesto: LCP ~0,48 s, CLS 0, peso inicial local 221,2 KB (límite 250 KB), 1.068 nodos DOM; HTML ~22,6 KB gzip.
+
+### CI/CD y operación
+- Workflow `quality.yml`: gates en cada push/PR (calidad estática, accesibilidad/rendimiento y enlaces externos) con reportes como artefacto.
+- Workflow `monitor.yml`: chequeo diario de producción y enlaces externos, apertura/cierre automático de issues con etiqueta `monitor` y notificación al propietario.
+- Runbook de despliegue, rollback y recuperación en `docs/OPERACION.md`; rollback ensayado con GitHub Pages.
+
+### Documentación
+- Plan de fases con bitácora de avance, auditoría de 15 dimensiones con línea base y cierre (36,4 % → 72,7 %, estado “Sólido”), ADR de arquitectura, handoff final y política de mantenimiento/dependencias.
+
+## Historial previo (base del release)
+- **2026-12-17 · 0.x** — Portafolio inicial y mejoras iterativas: rediseño visual, foto profesional, 18 proyectos, servicios, proceso, FAQ, contacto, WhatsApp flotante, barra de progreso, botón volver arriba y footer renovado. Auditoría Playbook v2: 36,4 % (línea base).
