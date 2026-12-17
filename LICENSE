@@ -9,5 +9,5 @@ para copiar, modificar, distribuir, publicar ni explotar comercialmente el conte
 las fotografías, la hoja de vida ni la identidad visual sin autorización previa por
 escrito del titular.
 
-Las fuentes tipográficas Inter y Sora se cargan desde Google Fonts bajo sus propias
-licencias (SIL Open Font License).
+Las fuentes tipográficas Inter y Sora se incluyen auto-hospedadas en `fonts/` bajo
+sus propias licencias (SIL Open Font License).

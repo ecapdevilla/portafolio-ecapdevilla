@@ -1,0 +1,9 @@
+{
+  "lcp_ms": 2500,
+  "cls": 0.05,
+  "initial_payload_kb": 250,
+  "dom_nodes_max": 2000,
+  "axe_violations_allowed": 0,
+  "external_links_timeout_ms": 20000,
+  "external_links_retries": 3
+}

@@ -1,0 +1,76 @@
+name: Quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-quality:
+    name: HTML, enlaces internos y secretos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Instalar dependencias reproducibles
+        run: npm ci
+      - name: Validar HTML (html-validate)
+        run: npm run check:html
+      - name: Verificar enlaces internos, anclas y recursos locales
+        run: npm run check:links
+      - name: Escanear secretos en el repositorio
+        run: npm run check:secrets
+
+  accessibility-and-perf:
+    name: Accesibilidad (axe) y presupuesto de rendimiento
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Auditoría de accesibilidad e interacciones
+        run: npm run check:a11y
+      - name: Presupuesto de rendimiento (LCP, CLS, peso, DOM)
+        run: npm run check:perf
+      - name: Publicar reportes de calidad
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-calidad
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  external-links:
+    name: Enlaces externos (demos y perfiles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Verificar los 18 proyectos y perfiles enlazados
+        run: npm run check:links:external

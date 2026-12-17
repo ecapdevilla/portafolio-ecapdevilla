@@ -54,17 +54,19 @@ Fecha de inicio: 2026-12-17.
 - Filtro de proyectos en vivo: "Reservas y comunidad" muestra 2 tarjetas y marca `aria-pressed="true"`; "Todos" restaura 18.
 - Portada publicada con `role="group"`, `aria-pressed`, contraste actualizado (`#15803d`, `#57677f`), `<nav class="hero-socials">` y `<aside class="floating-tools">`.
 
-## Fase 2 · Verificación automática y CI (pendiente)
+## Fase 2 · Verificación automática y CI — 🔄 En curso (implementación lista, verificando CI)
 
 **Objetivo:** que la calidad no dependa de la revisión manual.
 
-- [ ] GitHub Actions en `push`/`pull_request`: validador HTML (`html-validate`), chequeo de enlaces internos y de los 18 proyectos, auditoría `axe-core` (Playwright) con umbral 0 críticas/serias y escaneo de secretos.
-- [ ] Ejecución programada semanal del chequeo de enlaces externos (detectar demos de Vercel caídas).
-- [ ] Scripts de verificación local documentados (`package.json` o equivalente) sin añadir build al sitio publicado.
-- [ ] Plantilla de Pull Request / issue con checklist del playbook.
-- [ ] Presupuesto de rendimiento y accesibilidad versionado en el repo con medición reproducible.
+- [x] GitHub Actions en `push`/`pull_request`: validador HTML (`html-validate`), chequeo de enlaces internos y de los 18 proyectos, auditoría `axe-core` (Playwright) con umbral 0 críticas/serias y escaneo de secretos.
+- [x] Ejecución programada semanal del chequeo de enlaces externos (detectar demos de Vercel caídas).
+- [x] Scripts de verificación local documentados (`package.json` + `scripts/`) sin añadir build al sitio publicado.
+- [x] Plantilla de Pull Request / issue con checklist del playbook.
+- [x] Presupuesto de rendimiento y accesibilidad versionado en `budgets.json` con medición reproducible.
+- [x] Ajuste detectado por el propio gate de rendimiento: CLS 0,176 → 0 migrando fuentes a auto-hospedadas con `preload` + `font-display: optional` y corrigiendo `label-content-name-mismatch` (axe 4.14) en `.brand` y `.wa-fab`.
+- [ ] Evidencia de workflow en verde sobre `main` (pendiente de push y ejecución).
 
-**Criterio de salida:** workflow en verde sobre `main` con evidencia; fallo intencional de prueba detectado por el pipeline.
+**Criterio de salida:** workflow en verde sobre `main` con evidencia; fallo intencional de prueba detectado por el pipeline (secretos y enlaces internos verificados localmente; CI en verificación).
 
 ## Fase 3 · Rendimiento, privacidad y operación (pendiente)
 

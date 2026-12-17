@@ -1,6 +1,9 @@
 # Dependencias y artefactos locales
 node_modules/
 .vercel/
+artifacts/
+playwright-report/
+test-results/
 *.log
 
 # Entornos y secretos

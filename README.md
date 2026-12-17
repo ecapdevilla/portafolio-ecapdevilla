@@ -1,5 +1,7 @@
 # Portafolio profesional · Estiben Rafael Capdevilla Pacheco
 
+[![Quality gates](https://github.com/ecapdevilla/portafolio-ecapdevilla/actions/workflows/quality.yml/badge.svg)](https://github.com/ecapdevilla/portafolio-ecapdevilla/actions/workflows/quality.yml)
+
 Sitio personal estático que presenta el perfil profesional, 18 proyectos desplegados en Vercel, servicios, trayectoria, hoja de vida y canales de contacto.
 
 - **En producción:** https://ecapdevilla.github.io/portafolio-ecapdevilla/
@@ -14,6 +16,11 @@ index.html                  Página principal (HTML + CSS + JS embebidos)
 cv.html                     Hoja de vida web imprimible (fuente del PDF)
 HV_Estiben_Capdevilla.pdf   Hoja de vida en PDF (generada desde cv.html)
 foto-perfil.jpg             Fotografía profesional optimizada (640×640)
+fonts/                      Fuentes Inter y Sora auto-hospedadas (WOFF2 variable, SIL OFL)
+scripts/                    Servidor local y verificaciones automáticas (Node 20)
+budgets.json                Presupuesto de rendimiento y parámetros de verificación
+package.json / lock         Dependencias de desarrollo y scripts npm (no afectan el sitio)
+.github/                    Workflows de calidad y plantillas de PR/issue
 docs/                       Plan de fases, auditoría, operación, ADR y handoffs
 AGENTS.md                   Reglas de trabajo para personas y agentes de IA
 CHANGELOG.md                Historial de versiones
@@ -22,14 +29,16 @@ LICENSE                     Aviso de autoría (todos los derechos reservados)
 
 ## Levantar y previsualizar (menos de 5 minutos)
 
-No requiere instalación ni build. Solo Python 3 (o cualquier servidor estático):
+Sin build ni instalación para ver el sitio:
 
 ```bash
+npm run serve            # Node 20: http://127.0.0.1:8790/index.html
+# o bien:
 python -m http.server 8790
 # abrir http://127.0.0.1:8790/index.html
 ```
 
-Alternativa: abrir `index.html` directamente en el navegador (todo funciona sin servidor salvo la descarga del informe MD del proyecto Lauritzen, que no aplica a este sitio).
+Las verificaciones automáticas requieren Node 20 y `npm ci` (solo desarrollo; el sitio publicado sigue siendo 100 % estático).
 
 ## Cómo actualizar el contenido
 
@@ -78,16 +87,32 @@ Buscar en `index.html` el número `573023233326` (enlaces `wa.me`), el correo `e
 - **Rendimiento (medido 2026-12-17):** LCP/FCP ~0,41 s, TTFB ~151 ms, CLS 0, HTML 22,5 KB gzip, imagen 53 KB. Presupuesto objetivo: LCP < 1,5 s en 4G, CLS < 0,05, peso inicial < 250 KB.
 - **Accesibilidad:** objetivo WCAG 2.2 AA en flujos críticos; `axe-core` sin violaciones críticas ni serias antes de publicar. Evidencia en `docs/AUDITORIA_PLAYBOOK.md`.
 - **Privacidad:** no publicar credenciales, volcados de API ni metadatos de repositorios privados. Los datos de contacto son profesionales y voluntarios. Sin cookies ni analítica de terceros por ahora.
-- **Dependencias externas:** Google Fonts (CDN) con fallback a fuentes del sistema; enlaces `target="_blank"` siempre con `rel="noopener"`.
+- **Dependencias externas en tiempo de ejecución:** ninguna de terceros (fuentes auto-hospedadas). Los enlaces `target="_blank"` siempre llevan `rel="noopener"`.
 
-## Calidad y verificación
+## Calidad y verificación automática
 
-Guía completa en `docs/PLAN_FASES.md` (plan por fases y bitácora de avance) y `docs/OPERACION.md`. Antes de cerrar un cambio:
+Guía completa en `docs/PLAN_FASES.md` (plan por fases y bitácora de avance) y `docs/OPERACION.md`.
 
-1. Previsualizar en local (escritorio y móvil ~390 px).
-2. Consola del navegador sin errores.
-3. No introducir secretos, archivos temporales ni volcados de datos.
-4. Actualizar `CHANGELOG.md` y el handoff en `docs/handoffs/` si el cambio lo amerita.
+```bash
+npm ci                 # instala dependencias de desarrollo (solo para verificación)
+npm run verify         # ejecuta todas las verificaciones locales
+```
+
+| Script | Qué verifica | Herramienta |
+|---|---|---|
+| `npm run check:html` | HTML válido en `index.html` y `cv.html` | `html-validate` |
+| `npm run check:links` | Anclas internas, recursos locales (incl. fuentes), HTTPS y `noopener` | `scripts/check-links.mjs` |
+| `npm run check:links:external` | 18 demos de Vercel + GitHub + LinkedIn (reintentos y timeout) | `scripts/check-links.mjs --external` |
+| `npm run check:secrets` | Patrones de claves/tokens/contraseñas en el repo | `scripts/check-secrets.mjs` |
+| `npm run check:a11y` | `axe-core` en `index.html` y `cv.html`, filtros, consola y móvil 390 px | Playwright + axe-core |
+| `npm run check:perf` | LCP, CLS, peso inicial local y nodos DOM contra `budgets.json` | Playwright |
+
+- **CI:** `.github/workflows/quality.yml` corre en cada `push` a `main`, `pull_request` y ejecución manual (3 jobs: calidad estática, accesibilidad/rendimiento y enlaces externos). Los reportes quedan como artefacto `reportes-calidad` (14 días).
+- **Chequeo programado:** `.github/workflows/links-weekly.yml` verifica cada lunes los enlaces externos (demos y perfiles).
+- **Navegador local:** si Playwright no encuentra Chromium instalado, usa `PW_CHANNEL=chrome npm run check:a11y` (o `npx playwright install chromium`).
+- **Evidencia:** `artifacts/a11y-report.json` y `artifacts/perf-report.json` (ignorados por Git, se publican como artefacto en CI).
+
+Antes de cerrar un cambio: previsualizar en escritorio y móvil (~390 px), consola sin errores, `npm run verify` en verde y actualizar `CHANGELOG.md`/handoff si aplica.
 
 ## Autor
 
