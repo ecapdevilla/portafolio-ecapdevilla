@@ -336,9 +336,93 @@ ul{margin:0;padding:0;list-style:none}
 @media(max-width:380px){
   .hero h1{font-size:1.8rem}
 }
+
+/* ===== MEJORAS DE EXPERIENCIA ===== */
+.skip-link{position:fixed;top:-70px;left:16px;z-index:120;background:#fff;color:#0b1220;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.85rem;box-shadow:var(--shadow-lg);transition:top .2s}
+.skip-link:focus{top:12px}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2563eb,#0ea5e9,#10b981);z-index:95;pointer-events:none;transition:width .08s linear}
+.nav-links a:not(.nav-cta){position:relative}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s;opacity:.9}
+.nav-links a.active:not(.nav-cta){color:#fff}
+.nav.scrolled .nav-links a.active:not(.nav-cta){color:var(--brand)}
+.nav-links a.active:not(.nav-cta)::after{transform:scaleX(1)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px}
+.nav-cta svg{width:15px;height:15px}
+
+/* Hero: redes sociales */
+.hero-socials{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-socials .lbl{font-size:.78rem;color:#8fa2bd;margin-right:3px}
+.hero-socials a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#c9d7ec;transition:all .2s}
+.hero-socials a:hover{background:rgba(255,255,255,.15);color:#fff;transform:translateY(-2px)}
+.hero-socials a svg{width:18px;height:18px}
+.hero-socials .sep{width:1px;height:22px;background:rgba(255,255,255,.16);margin:0 4px}
+
+/* Iconos WhatsApp reales */
+.wa-ico{width:18px;height:18px;flex:none}
+.wa-fab .wa-ico{width:26px;height:26px}
+.btn-wa .wa-ico{width:18px;height:18px}
+
+/* Servicios: flecha en botones e ícono */
+.service .btn::after{content:"→";font-weight:700;transition:transform .2s}
+.service .btn:hover::after{transform:translateX(3px)}
+
+/* Proceso: íconos */
+.step-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.step-head .step-num{margin-bottom:0}
+.step-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--brand);background:#e8f1ff;flex:none}
+.step-ico svg{width:20px;height:20px}
+[data-theme="dark"] .step-ico{background:#1a2a47;color:#7dd3fc}
+
+/* Proyectos: destacados y animación */
+.thumb-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;position:relative;z-index:1}
+.thumb-featured{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,#fde68a,#fbbf24);color:#422006;box-shadow:0 4px 12px rgba(2,8,23,.25)}
+.thumb-featured svg{width:11px;height:11px}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.project{animation:cardIn .45s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){.project{animation:none}}
+.projects-note{line-height:1.9}
+.projects-note a{display:inline-flex;align-items:center;gap:5px}
+.projects-note svg{width:15px;height:15px;flex:none}
+
+/* Certificaciones con ícono */
+.cert{display:inline-flex;align-items:center;gap:7px}
+.cert svg{width:14px;height:14px;color:var(--accent);flex:none}
+
+/* Volver arriba */
+.to-top{position:fixed;right:18px;bottom:86px;z-index:69;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,color .2s,border-color .2s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{color:var(--brand);border-color:#c7d6ec;transform:translateY(-2px)}
+.to-top svg{width:19px;height:19px}
+
+/* Footer renovado */
+.footer{padding:38px 0 86px;text-align:left;background:radial-gradient(700px 300px at 92% 0%,rgba(14,165,233,.16),transparent 60%),var(--navy)}
+.footer-inner{display:flex;flex-direction:row;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start;max-width:var(--max);margin:0 auto;padding:0 22px}
+.footer-brand{display:flex;gap:12px;align-items:flex-start;max-width:430px}
+.footer-brand .brand-mark{flex:none;display:grid;color:#fff;font-size:.82rem}
+.footer-brand strong{display:block;color:#eef4ff;font-family:'Sora',sans-serif;font-size:.95rem;line-height:1.3;margin-bottom:4px}
+.footer-brand div > span{display:block;font-size:.78rem;color:#8fa2bd;line-height:1.5}
+.footer-right{display:grid;gap:14px;justify-items:end}
+.footer-nav{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-end}
+.footer-nav a{font-size:.82rem;font-weight:600;color:#b8c7df;transition:color .2s}
+.footer-nav a:hover{color:#fff}
+.footer-social{display:flex;gap:8px}
+.footer-social a{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#c9d7ec;transition:all .2s}
+.footer-social a:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px)}
+.footer-social a svg{width:17px;height:17px}
+.footer-bottom{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;max-width:var(--max);margin:24px auto 0;padding:16px 22px 0;border-top:1px solid rgba(255,255,255,.09);font-size:.76rem;color:#7d90ad}
+@media(max-width:760px){
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:22px}
+  .footer-right{justify-items:start}
+  .footer-nav{justify-content:flex-start}
+  .hero-socials{margin-top:14px}
+  .to-top{bottom:84px;width:40px;height:40px}
+  .footer-bottom{padding-bottom:6px}
+}
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Saltar al contenido</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- ===== NAV ===== -->
 <header class="nav" id="nav">
@@ -353,7 +437,10 @@ ul{margin:0;padding:0;list-style:none}
       <a href="#proyectos">Proyectos</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#contacto">Contacto</a>
-      <a href="#contacto" class="nav-cta">Hablemos</a>
+      <a href="#contacto" class="nav-cta">
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hablemos
+      </a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -370,13 +457,14 @@ ul{margin:0;padding:0;list-style:none}
 </div>
 
 <!-- ===== HERO ===== -->
+<main id="main">
 <section class="hero" id="inicio">
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="badge"><span class="dot"></span> Disponible para proyectos y oportunidades</span>
         <h1>Estiben Rafael<br><span class="grad">Capdevilla Pacheco</span></h1>
-        <p class="hero-role">Ingeniero de Sistemas · <span>Desarrollador Full Stack</span> · Docente de Tecnología y Robótica</p>
+        <p class="hero-role">Ingeniero de Sistemas · <span>Desarrollador Full Stack</span> · Docente de Tecnología e Informática</p>
         <p class="hero-text">Convierto las necesidades de tu negocio en <strong style="color:#e6eefc">software que funciona</strong>: páginas web, sistemas de gestión, plataformas educativas, reservas y análisis de datos. Explora mis proyectos reales desplegados y en línea, y mira en acción lo que puedo construir para tu empresa.</p>
         <div class="hero-actions">
           <a href="#proyectos" class="btn btn-primary">
@@ -407,10 +495,26 @@ ul{margin:0;padding:0;list-style:none}
             +57 302 323 3326
           </span>
         </div>
+        <div class="hero-socials" aria-label="Redes y contacto directo">
+          <span class="lbl">Encuéntrame en:</span>
+          <a href="https://github.com/ecapdevilla" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/estiben-rafael-capdevilla-pacheco-9410a9269/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 8v.01M12 17v-3.5a2.5 2.5 0 0 1 5 0V17M12 11v6"/></svg>
+          </a>
+          <span class="sep" aria-hidden="true"></span>
+          <a href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="mailto:estiben.capdevilla@gmail.com" aria-label="Enviar correo" title="Enviar correo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
       </div>
       <div class="hero-photo">
         <div class="photo-frame">
-          <img src="foto-perfil.jpg" alt="Fotografía profesional de Estiben Rafael Capdevilla Pacheco" width="640" height="640">
+          <img src="foto-perfil.jpg" alt="Fotografía profesional de Estiben Rafael Capdevilla Pacheco" width="640" height="640" fetchpriority="high">
         </div>
         <div class="mobile-creds">
           <span>Ingeniero de Sistemas</span>
@@ -432,11 +536,11 @@ ul{margin:0;padding:0;list-style:none}
       </div>
     </div>
 
-    <div class="stats reveal">
-      <div class="stat"><b id="statProjects">18+</b><span>Proyectos desplegados y en línea</span></div>
-      <div class="stat"><b>7+</b><span>Años de experiencia en tecnología y educación</span></div>
-      <div class="stat"><b>25+</b><span>Repositorios en GitHub</span></div>
-      <div class="stat"><b>3</b><span>Títulos: Ingeniero, Especialista y Magíster</span></div>
+    <div class="stats reveal" id="stats">
+      <div class="stat"><b id="statProjects" data-target="18" data-suffix="+">18+</b><span>Proyectos desplegados y en línea</span></div>
+      <div class="stat"><b data-target="7" data-suffix="+">7+</b><span>Años de experiencia en tecnología y educación</span></div>
+      <div class="stat"><b data-target="25" data-suffix="+">25+</b><span>Repositorios en GitHub</span></div>
+      <div class="stat"><b data-target="3" data-suffix="">3</b><span>Títulos: Ingeniero, Especialista y Magíster</span></div>
     </div>
   </div>
 </section>
@@ -472,7 +576,7 @@ ul{margin:0;padding:0;list-style:none}
         <span class="kicker">Sobre mí</span>
         <h2>Ingeniería, educación y producto digital en un mismo perfil</h2>
         <p>Soy <strong>Ingeniero de Sistemas</strong> (Universidad Autónoma del Caribe, 2018) con más de <strong>7 años de trayectoria</strong> entre desarrollo de software, bases de datos y docencia en tecnología. Construyo aplicaciones web completas —del requerimiento al despliegue— con JavaScript/TypeScript, React, Next.js, Node.js, Express, PostgreSQL/Supabase y Python.</p>
-        <p>He desarrollado plataformas educativas como <strong>MéritoDocente</strong>, sistemas de gestión para barberías, droguerías, gimnasios y clubes deportivos, sitios institucionales y soluciones de reservas y control de acceso. También acompaño procesos de formación y robótica educativa, lo que me permite <strong>traducir necesidades de negocio en soluciones claras, usables y bien documentadas</strong>.</p>
+        <p>He desarrollado plataformas educativas como <strong>MéritoDocente</strong>, sistemas de gestión para barberías, droguerías, gimnasios y clubes deportivos, sitios institucionales y soluciones de reservas y control de acceso. También acompaño procesos de formación y tecnología educativa, lo que me permite <strong>traducir necesidades de negocio en soluciones claras, usables y bien documentadas</strong>.</p>
         <ul class="highlight-list">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
@@ -520,7 +624,7 @@ ul{margin:0;padding:0;list-style:none}
         <p class="lead">Soluciones digitales a la medida, desde la idea hasta el despliegue y la puesta en marcha. Elige una necesidad y conversemos.</p>
       </div>
       <a class="btn btn-wa" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Cotizar por WhatsApp
       </a>
     </div>
@@ -587,15 +691,15 @@ ul{margin:0;padding:0;list-style:none}
       </article>
 
       <article class="service reveal">
-        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 8V4M9 4h6M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></div>
-        <h3>Robótica e IA educativa</h3>
-        <p>Recursos y experiencias STEM para colegios, docentes y estudiantes.</p>
+        <div class="service-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7l8 4 8-4-8-4ZM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></div>
+        <h3>Tecnología e IA educativa</h3>
+        <p>Recursos, microclases y experiencias STEM con inteligencia artificial para colegios y docentes.</p>
         <ul>
           <li>Microclases y guías interactivas</li>
-          <li>Proyectos con Arduino y Scratch</li>
-          <li>Capacitación docente y experiencias con IA</li>
+          <li>Proyectos con IA, Arduino y Scratch</li>
+          <li>Capacitación docente en herramientas digitales</li>
         </ul>
-        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20me%20interesa%20rob%C3%B3tica%20e%20IA%20educativa%20para%20mi%20instituci%C3%B3n.">Quiero robótica educativa</a>
+        <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20me%20interesa%20tecnolog%C3%ADa%20e%20IA%20educativa%20para%20mi%20instituci%C3%B3n.">Quiero tecnología e IA</a>
       </article>
     </div>
 
@@ -605,7 +709,7 @@ ul{margin:0;padding:0;list-style:none}
         <p>Cuéntame qué necesitas y te hago un diagnóstico sin costo. Recibirás una propuesta clara con alcance, tiempo estimado y precio.</p>
       </div>
       <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20quiero%20un%20diagn%C3%B3stico%20gratuito%20para%20mi%20proyecto.">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Solicitar diagnóstico gratis
       </a>
     </div>
@@ -624,22 +728,34 @@ ul{margin:0;padding:0;list-style:none}
     </div>
     <div class="process-grid">
       <article class="step reveal">
-        <div class="step-num">01</div>
+        <div class="step-head">
+          <div class="step-num">01</div>
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        </div>
         <h3>Diagnóstico sin costo</h3>
         <p>Escucho tu necesidad, reviso tu proceso actual y te digo con claridad si un software es la mejor solución y cómo enfocarlo.</p>
       </article>
       <article class="step reveal">
-        <div class="step-num">02</div>
+        <div class="step-head">
+          <div class="step-num">02</div>
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
+        </div>
         <h3>Propuesta clara</h3>
         <p>Recibes por escrito el alcance, los entregables, el tiempo estimado y el precio. Sin letra pequeña ni costos ocultos.</p>
       </article>
       <article class="step reveal">
-        <div class="step-num">03</div>
+        <div class="step-head">
+          <div class="step-num">03</div>
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></svg></span>
+        </div>
         <h3>Desarrollo con avances</h3>
         <p>Construyo por etapas y te muestro avances reales para ajustar detalles antes de la entrega final.</p>
       </article>
       <article class="step reveal">
-        <div class="step-num">04</div>
+        <div class="step-head">
+          <div class="step-num">04</div>
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/><circle cx="12" cy="12" r="10"/></svg></span>
+        </div>
         <h3>Entrega y acompañamiento</h3>
         <p>Pongo tu solución en línea, capacito a tu equipo en el uso y te acompaño en la puesta en marcha.</p>
       </article>
@@ -671,9 +787,15 @@ ul{margin:0;padding:0;list-style:none}
 
     <p class="projects-note reveal">
       ¿Te gustó alguno o quieres algo similar para tu empresa?
-      <a href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tus%20proyectos%20en%20tu%20portafolio%20y%20quiero%20algo%20similar." target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Escríbeme por WhatsApp →</a>
+      <a href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tus%20proyectos%20en%20tu%20portafolio%20y%20quiero%20algo%20similar." target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escríbeme por WhatsApp →
+      </a>
       <br>También puedes explorar más código y proyectos en
-      <a href="https://github.com/ecapdevilla" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">github.com/ecapdevilla →</a>
+      <a href="https://github.com/ecapdevilla" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+        github.com/ecapdevilla →
+      </a>
     </p>
   </div>
 </section>
@@ -755,12 +877,12 @@ ul{margin:0;padding:0;list-style:none}
 
         <h3 style="font-size:1.15rem;margin:26px 0 14px">Certificaciones y cursos</h3>
         <div class="cert-list">
-          <span class="cert">Certificación por competencia laboral SENA 240201056</span>
-          <span class="cert">Scrum para proyectos de desarrollo de software · SENA</span>
-          <span class="cert">Análisis exploratorio de datos en Python · SENA</span>
-          <span class="cert">Bases de datos con MySQL · SENA</span>
-          <span class="cert">Gerencia de Proyectos bajo estándares PMI · ESAP</span>
-          <span class="cert">Diplomado en Docencia Virtual</span>
+          <span class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Certificación por competencia laboral SENA 240201056</span>
+          <span class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Scrum para proyectos de desarrollo de software · SENA</span>
+          <span class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Análisis exploratorio de datos en Python · SENA</span>
+          <span class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Bases de datos con MySQL · SENA</span>
+          <span class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Gerencia de Proyectos bajo estándares PMI · ESAP</span>
+          <span class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Diplomado en Docencia Virtual</span>
         </div>
       </div>
     </div>
@@ -816,7 +938,7 @@ ul{margin:0;padding:0;list-style:none}
         <p class="lead">Estoy disponible para colaborar en proyectos freelance, desarrollo de software a medida, consultoría o vinculación laboral. Cuéntame qué necesitas y te propongo una solución.</p>
         <div class="contact-actions">
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20sobre%20un%20proyecto.">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+            <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Escribir por WhatsApp
           </a>
           <a class="btn btn-ghost" href="mailto:estiben.capdevilla@gmail.com?subject=Contacto%20desde%20tu%20portafolio">
@@ -846,18 +968,56 @@ ul{margin:0;padding:0;list-style:none}
     </div>
   </div>
 </section>
+</main>
 
 <!-- ===== WHATSAPP FLOTANTE ===== -->
-<a class="wa-fab" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+<a class="wa-fab" href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="Escribir por WhatsApp">
+  <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   <span class="wa-fab-label">¿Hablamos?</span>
 </a>
+<button class="to-top" id="backTop" type="button" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
-  <div class="container footer-inner">
-    <div>© <span id="year">2026</span> <strong>Estiben Rafael Capdevilla Pacheco</strong> — Ingeniero de Sistemas y Desarrollador Full Stack.</div>
-    <div>Portafolio profesional · <a href="https://github.com/ecapdevilla" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/estiben-rafael-capdevilla-pacheco-9410a9269/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">EC</span>
+      <div>
+        <strong>Estiben Rafael Capdevilla Pacheco</strong>
+        <span>Ingeniero de Sistemas · Desarrollador Full Stack · Docente de Tecnología e Informática</span>
+      </div>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#contacto">Contacto</a>
+        <a href="HV_Estiben_Capdevilla.pdf" target="_blank" rel="noopener">Hoja de vida</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://github.com/ecapdevilla" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/estiben-rafael-capdevilla-pacheco-9410a9269/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 8v.01M12 17v-3.5a2.5 2.5 0 0 1 5 0V17M12 11v6"/></svg>
+        </a>
+        <a href="https://wa.me/573023233326?text=Hola%20Estiben%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="mailto:estiben.capdevilla@gmail.com" aria-label="Correo electrónico" title="Correo electrónico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year">2026</span> Estiben Rafael Capdevilla Pacheco — Todos los derechos reservados.</span>
+    <span>Diseñado y desarrollado por Estiben Rafael Capdevilla Pacheco.</span>
   </div>
 </footer>
 
@@ -884,6 +1044,7 @@ const PROJECTS = [
     title: "Apartamentos Amoblados Cartagena",
     mono: "AC",
     cat: "web",
+    featured: true,
     desc: "Sitio web de alojamiento con catálogo de apartamentos, consulta de disponibilidad y reservas directas por WhatsApp. Pago al llegar.",
     tags: ["Next.js", "Supabase", "Tailwind", "WhatsApp"],
     url: "https://apartamentos-cartagena.vercel.app/"
@@ -892,6 +1053,7 @@ const PROJECTS = [
     title: "IED San Miguel Arcángel",
     mono: "SM",
     cat: "web",
+    featured: true,
     desc: "Sitio institucional completo para una institución educativa distrital: noticias, admisiones, sedes, galería, transparencia, PQRS y portal.",
     tags: ["Next.js", "Tailwind", "SEO"],
     url: "https://ied-san-miguel-next.vercel.app/"
@@ -932,6 +1094,7 @@ const PROJECTS = [
     title: "MéritoDocente · Plataforma MOOC",
     mono: "MD",
     cat: "educacion",
+    featured: true,
     desc: "Plataforma educativa para preparar el Concurso de Méritos Docentes: cursos, módulos, lecciones, evaluaciones y seguimiento de progreso.",
     tags: ["Node.js", "Express", "PostgreSQL", "Supabase"],
     url: "https://mooc-docente.vercel.app/"
@@ -945,10 +1108,10 @@ const PROJECTS = [
     url: "https://meritodocente-pitch.vercel.app/"
   },
   {
-    title: "Aves Biffi · Observatorio de biodiversidad",
+    title: "Avifauna · Observatorio de biodiversidad",
     mono: "AB",
     cat: "educacion",
-    desc: "Observatorio digital de biodiversidad lasallista para el registro y la visualización de aves.",
+    desc: "Observatorio digital de biodiversidad para el registro y la visualización de aves.",
     tags: ["Vite", "JavaScript", "Datos"],
     url: "https://aves-biffi-observatorio.vercel.app/"
   },
@@ -956,7 +1119,7 @@ const PROJECTS = [
     title: "Avistamiento de Aves · Guía digital",
     mono: "AV",
     cat: "educacion",
-    desc: "Guía digital interactiva de avifauna para estudiantes del Colegio Biffi La Salle.",
+    desc: "Guía digital interactiva de avifauna para estudiantes, con contenidos y actividades de observación.",
     tags: ["HTML", "JavaScript", "Tailwind"],
     url: "https://aves-guardianes-preview.vercel.app/"
   },
@@ -1012,6 +1175,7 @@ const PROJECTS = [
     title: "Plan de Área · Tecnología e Informática 2026–2027",
     mono: "PA",
     cat: "educacion",
+    featured: true,
     desc: "Propuesta curricular interactiva para Transición a 11.º: ruta de herramientas digitales por ciclos, IA responsable, evaluación e implementación.",
     tags: ["HTML", "JavaScript", "Currículo", "IA"],
     url: "https://vercel-analisis.vercel.app/"
@@ -1027,6 +1191,8 @@ const PROJECTS = [
 ];
 
 /* ===== RENDER ===== */
+const WA_SVG = '<svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+const STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2Z"/></svg>';
 const grid = document.getElementById('projectsGrid');
 function renderProjects(filter) {
   const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === filter);
@@ -1034,11 +1200,14 @@ function renderProjects(filter) {
     const c = CATEGORIES[p.cat];
     const wa = 'https://wa.me/573023233326?text=' + encodeURIComponent('Hola Estiben, vi tu proyecto "' + p.title + '" en tu portafolio y quiero algo similar.');
     return `
-    <article class="project reveal in" data-cat="${p.cat}" style="--g1:${c.g1};--g2:${c.g2};transition-delay:${Math.min(i * 40, 240)}ms">
+    <article class="project" data-cat="${p.cat}" style="--g1:${c.g1};--g2:${c.g2};animation-delay:${Math.min(i * 45, 270)}ms">
       <div class="thumb">
         <div class="thumb-top">
           <span class="thumb-ico">${ICONS[c.icon]}</span>
-          <span class="thumb-tag">${c.label}</span>
+          <div class="thumb-right">
+            ${p.featured ? `<span class="thumb-featured">${STAR_SVG}Destacado</span>` : ''}
+            <span class="thumb-tag">${c.label}</span>
+          </div>
         </div>
         <div class="thumb-title">${p.title}</div>
         <span class="thumb-mono" aria-hidden="true">${p.mono}</span>
@@ -1047,11 +1216,11 @@ function renderProjects(filter) {
         <p>${p.desc}</p>
         <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
         <div class="project-actions">
-          <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener">
+          <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener" aria-label="Ver demo en vivo de ${p.title}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 14 20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>
             Ver demo en vivo
           </a>
-          <a class="btn link-ghost btn-sm" href="${wa}" target="_blank" rel="noopener">Quiero algo así</a>
+          <a class="btn link-ghost btn-sm" href="${wa}" target="_blank" rel="noopener">${WA_SVG} Quiero algo así</a>
         </div>
       </div>
     </article>`;
@@ -1062,7 +1231,8 @@ function renderProjects(filter) {
 const counts = { all: PROJECTS.length };
 PROJECTS.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
 document.querySelectorAll('[data-count]').forEach(el => el.textContent = counts[el.dataset.count] || 0);
-document.getElementById('statProjects').textContent = PROJECTS.length + '+';
+const statProj = document.getElementById('statProjects');
+if (statProj) statProj.dataset.target = PROJECTS.length;
 
 /* Filtros */
 document.getElementById('filters').addEventListener('click', e => {
@@ -1074,31 +1244,101 @@ document.getElementById('filters').addEventListener('click', e => {
 });
 renderProjects('all');
 
-/* Nav scroll */
+/* Nav scroll + barra de progreso + volver arriba */
 const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+const progressBar = document.getElementById('scrollProgress');
+const backTop = document.getElementById('backTop');
+const onScroll = () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 24);
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  if (progressBar) progressBar.style.width = (docH > 0 ? Math.min(100, (y / docH) * 100) : 0) + '%';
+  if (backTop) backTop.classList.toggle('show', y > 640);
+};
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+if (backTop) {
+  backTop.addEventListener('click', () => {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+}
+
+/* Enlace activo según la sección visible */
+const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]:not(.nav-cta)'));
+const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window && navSections.length) {
+  const navIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const id = '#' + en.target.id;
+      navLinks.forEach(a => {
+        const on = a.getAttribute('href') === id;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  navSections.forEach(s => navIO.observe(s));
+}
 
 /* Menú móvil */
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
 menuBtn.addEventListener('click', () => {
   const open = mobileMenu.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   nav.classList.add('scrolled');
 });
 mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  mobileMenu.classList.remove('open');
-  menuBtn.setAttribute('aria-expanded', 'false');
+  closeMenu();
   onScroll();
 }));
+document.addEventListener('click', e => {
+  if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+    closeMenu();
+    onScroll();
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
 /* Reveal on scroll */
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Contadores animados de las estadísticas */
+function animateCounters() {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('#stats b[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target, 10) || 0;
+    const suffix = el.dataset.suffix || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    const dur = 900, t0 = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(tick);
+  });
+}
+const statsEl = document.getElementById('stats');
+if (statsEl && 'IntersectionObserver' in window) {
+  const statsIO = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { animateCounters(); statsIO.disconnect(); } });
+  }, { threshold: 0.35 });
+  statsIO.observe(statsEl);
+} else {
+  animateCounters();
+}
 
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
