@@ -1,0 +1,17 @@
+# Dependencias y artefactos locales
+node_modules/
+.vercel/
+*.log
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
