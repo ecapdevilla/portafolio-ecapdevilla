@@ -12,7 +12,7 @@ Fecha de inicio: 2026-12-17.
 |---|---|---|---|
 | **F0 · Gobierno y documentación base** | Repo entendible y operable por cualquier persona o agente | ✅ Completada | README reproducible, AGENTS.md, LICENSE, ADR, operación documentada |
 | **F1 · Privacidad, seguridad y accesibilidad crítica** | Eliminar riesgo de datos y barreras de accesibilidad | ✅ Completada | `repos_list.json` fuera del sitio; axe sin violaciones críticas/serias; contraste AA en controles |
-| **F2 · Verificación automática y CI** | Gates repetibles que impidan regresiones | Pendiente | Workflow verde en `main` (HTML, enlaces, axe, secretos) + ejecución semanal de enlaces + plantilla PR |
+| **F2 · Verificación automática y CI** | Gates repetibles que impidan regresiones | ✅ Completada | Workflow verde en `main` (HTML, enlaces, axe, secretos) + ejecución semanal de enlaces + plantilla PR |
 | **F3 · Rendimiento, privacidad y operación** | Presupuesto medido y monitoreo básico | Pendiente | Presupuesto documentado y cumplido; analítica privacy-friendly y uptime activos; terceros revisados |
 | **F4 · Release y mejora continua** | Ciclo de vida gestionado y reauditoría periódica | Pendiente | Release `v1.0.0` etiquetado, CHANGELOG, runbook validado, scorecard actualizado |
 
@@ -54,19 +54,22 @@ Fecha de inicio: 2026-12-17.
 - Filtro de proyectos en vivo: "Reservas y comunidad" muestra 2 tarjetas y marca `aria-pressed="true"`; "Todos" restaura 18.
 - Portada publicada con `role="group"`, `aria-pressed`, contraste actualizado (`#15803d`, `#57677f`), `<nav class="hero-socials">` y `<aside class="floating-tools">`.
 
-## Fase 2 · Verificación automática y CI — 🔄 En curso (implementación lista, verificando CI)
+## Fase 2 · Verificación automática y CI — ✅ Completada (2026-12-17, commits `9211e49` y `c10d852`)
 
 **Objetivo:** que la calidad no dependa de la revisión manual.
 
 - [x] GitHub Actions en `push`/`pull_request`: validador HTML (`html-validate`), chequeo de enlaces internos y de los 18 proyectos, auditoría `axe-core` (Playwright) con umbral 0 críticas/serias y escaneo de secretos.
-- [x] Ejecución programada semanal del chequeo de enlaces externos (detectar demos de Vercel caídas).
+- [x] Ejecución programada semanal del chequeo de enlaces externos (`.github/workflows/links-weekly.yml`, lunes 12:00 UTC).
 - [x] Scripts de verificación local documentados (`package.json` + `scripts/`) sin añadir build al sitio publicado.
-- [x] Plantilla de Pull Request / issue con checklist del playbook.
+- [x] Plantilla de Pull Request e issues (bug/mejora) con checklist del playbook.
 - [x] Presupuesto de rendimiento y accesibilidad versionado en `budgets.json` con medición reproducible.
-- [x] Ajuste detectado por el propio gate de rendimiento: CLS 0,176 → 0 migrando fuentes a auto-hospedadas con `preload` + `font-display: optional` y corrigiendo `label-content-name-mismatch` (axe 4.14) en `.brand` y `.wa-fab`.
-- [ ] Evidencia de workflow en verde sobre `main` (pendiente de push y ejecución).
+- [x] Ajustes detectados por los propios gates: CLS 0,176 → 0 migrando fuentes a auto-hospedadas con `preload` + `font-display: optional`; `label-content-name-mismatch` (axe 4.14) corregido en `.brand` y `.wa-fab`; BOM UTF-8 eliminado de `index.html` y `cv.html` (detectado por `html-validate` en CI).
+- [x] Fallo intencional detectado: secreto falso (`ghp_…`) bloqueado por `check:secrets`; BOM y errores HTML bloqueados por el pipeline.
 
-**Criterio de salida:** workflow en verde sobre `main` con evidencia; fallo intencional de prueba detectado por el pipeline (secretos y enlaces internos verificados localmente; CI en verificación).
+**Evidencia de cierre:**
+- Workflow **Quality gates** en verde sobre `main` (commit `c10d852`): https://github.com/ecapdevilla/portafolio-ecapdevilla/actions/runs/50172326945 — 3 jobs OK: HTML/enlaces/secretos, accesibilidad + rendimiento, enlaces externos (18 demos + GitHub OK; LinkedIn 999 = aviso anti-bots).
+- `axe-core` publicado: 0 violaciones en `index.html` (42 pases) y `cv.html` (24 pases); móvil 390 px sin desbordes; filtros 2/18 OK.
+- Presupuesto medido localmente: LCP ~488 ms, CLS 0, peso local 221,2 KB, DOM 1.067 nodos (todos dentro de `budgets.json`).
 
 ## Fase 3 · Rendimiento, privacidad y operación (pendiente)
 
@@ -98,7 +101,9 @@ Fecha de inicio: 2026-12-17.
 |---|---|---|---|---|
 | 2026-12-17 | F0 | Documentación base, ADR-001, licencia, operación, auditoría y reglas para agentes | `94d5242` | `README.md`, `AGENTS.md`, `LICENSE`, `.gitignore`, `.editorconfig`, `docs/`, `CHANGELOG.md` |
 | 2026-12-17 | F1 | Privacidad y accesibilidad corregidas; `repos_list.json` eliminado | `75dd5bd` | axe publicado: 0 violaciones en index (42 pases) y cv (24 pases); `repos_list.json` 404; filtros con `aria-pressed` operativos |
-| 2026-12-17 | F0–F1 | Cierre documental de fases y actualización de bitácora | (este commit) | `docs/PLAN_FASES.md`, `docs/AUDITORIA_PLAYBOOK.md`, `docs/handoffs/` actualizados |
+| 2026-12-17 | F0–F1 | Cierre documental de fases y actualización de bitácora | `65fb0ca` | `docs/PLAN_FASES.md`, `docs/AUDITORIA_PLAYBOOK.md`, `docs/handoffs/` actualizados |
+| 2026-12-17 | F2 | Verificación automática y CI: scripts, workflows, fuentes auto-hospedadas, presupuesto y plantillas | `9211e49` | `npm run verify` local OK; axe 0 violaciones; CLS 0; 18 demos + GitHub OK |
+| 2026-12-17 | F2 | Corrección de BOM UTF-8 detectada por `html-validate` en CI | `c10d852` | Quality gates verde en `main`: run `50172326945` (3 jobs OK) |
 
 ## Riesgos abiertos y notas
 - La dependencia de Google Fonts es el único tercero en tiempo de ejecución (Fase 3).
