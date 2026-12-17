@@ -27,6 +27,7 @@ Runbook corto para desplegar, verificar, revertir y recuperar el sitio.
 - **Opción recomendada:** `git revert <sha>` y `git push origin main`. GitHub Pages sirve la versión anterior en menos de 1 minuto.
 - **Opción alternativa:** restaurar el archivo desde el commit anterior (`git checkout <sha> -- index.html`), confirmar y hacer commit + push.
 - No se requiere tocar base de datos ni variables de entorno.
+- **Último ensayo de rollback (2026-12-17, release v1.0.0):** commit de prueba `f1cfe6f` (`rollback-drill.txt`) → HTTP 200 en producción; `git revert` `f169aff` → HTTP 404 y home HTTP 200, con ~45 s de propagación de GitHub Pages por paso.
 
 ## Recuperación total
 1. Clonar `https://github.com/ecapdevilla/portafolio-ecapdevilla.git` (existe además copia local de trabajo).
