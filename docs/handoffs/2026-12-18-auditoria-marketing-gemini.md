@@ -12,6 +12,7 @@ Sesión real en Gemini web (navegador del usuario) con 9 capturas de la página 
 - **Privacidad:** `privacidad.html` actualizada al 18-dic-2026 para explicar el formulario local.
 - **Pruebas:** `scripts/a11y.mjs` valida el formulario (error al enviar vacío, construcción del enlace de WhatsApp con nombre, necesidad y detalle, sin abrir red).
 - **Segunda revisión con Gemini (v2):** promedio percibido 7,1 → 8,25; veredicto «lista para prospección activa». Ajustes finales: botones del formulario «Abrir WhatsApp con mi mensaje» / «Abrir correo con mi mensaje», microcopy de redirección y mensaje de WhatsApp del hero con cierre guía «Lo que necesito resolver es: ». Documentado en `docs/MEJORAS_MARKETING_WEB.md` (sección 5).
+- **Tercera revisión con Gemini (v3, capturas confirmadas):** promedio 8,55; veredicto «lista al 95 %». Aplicados: ocultar WhatsApp flotante cuando Contacto está en el centro de la pantalla, flotantes móviles compactos (to-top 38 px semitransparente, WA 48 px) y bien separados, RoboRAVE 2026 como primer logro destacado en «Sobre mí» y scrollspy corregido (sin «Trayectoria» activo en FAQ). Se mantuvo «Inglés A2» por honestidad. Ver `docs/MEJORAS_MARKETING_WEB.md` (sección 6).
 - **Documentación:** nueva guía `docs/MEJORAS_MARKETING_WEB.md` (diagnóstico Gemini, implementado, backlog y checklist para futuros proyectos); `README.md`, `docs/OPERACION.md`, `CHANGELOG.md` y `docs/PLAN_FASES.md` actualizados.
 
 ## Verificación

@@ -120,3 +120,30 @@ Aplicado tras la v2:
 - H1 móvil verificado en 3 líneas y ambos CTA visibles sin scroll (sin cambios adicionales).
 
 Pendiente del backlog (sin cambios): capturas reales de demos, dominio propio, modo de visita empresa/reclutador, mini-casos de estudio, calculadora con precios reales, analítica respetuosa de privacidad, prueba social real y textos de prospección para WhatsApp/LinkedIn.
+
+## 6. Tercera revisión con Gemini (v3, capturas confirmadas)
+
+En la revisión final Gemini confirmó que veía las 10 capturas adjuntas (6 de escritorio y 4 de móvil). Puntajes:
+
+| Dimensión | Puntaje v3 |
+|---|---:|
+| Diseño visual | 8,8 |
+| Claridad de propuesta | 9,2 |
+| Confianza y autoridad | 8,5 |
+| Conversión y prospección | 8,7 |
+| CV / marca personal | 8,3 |
+| Experiencia móvil | 7,8 |
+| **Promedio** | **8,55** |
+
+Veredicto: «Sí, está al 95 % y es completamente apta para empezar a prospectar hoy mismo»; dirección general correcta y muy por encima del promedio de portafolios de desarrolladores en Latinoamérica.
+
+Sugerencias y decisiones:
+
+1. **Solapamiento de botones flotantes en móvil (aplicada):** WhatsApp flotante se oculta cuando `#contacto` ocupa el centro del viewport (ahí ya está el CTA del formulario); en móvil `wa-fab` baja a 48 px y `to-top` a 38 px semitransparente con blur, separados 16 px. Verificado con prueba de UI: FAB oculto en Contacto y visible al hacer scroll fuera de esa sección.
+2. **Elevar RoboRAVE 2026 en «Sobre mí» (aplicada):** el logro internacional pasó a ser el primer ítem, redactado con el premio al inicio y tarjeta destacada en ámbar.
+3. **Replantear «Inglés A2» (no aplicada por decisión editorial):** se mantuvo el nivel A2 explícito por honestidad y consistencia con el CV; si Estiben lo desea, puede añadirse contexto real (p. ej. lectura de documentación técnica) o actualizar el nivel cuando corresponda, sin ocultar el dato.
+4. **Scrollspy en FAQ (corregida):** Gemini detectó que «Trayectoria» seguía subrayado al estar en FAQ porque el observer no limpiaba el estado al salir de la sección; ahora se usa un `Set` de secciones visibles y se quita el activo cuando la sección no está en el menú. Verificado: activo «Servicios» en Servicios, ninguno en FAQ y «Contacto» en Contacto.
+5. **Captura de Trayectoria ausente (aclaración):** no falta la sección; solo se enviaron 10 capturas (límite de Gemini). Trayectoria ya incluye el botón «Ver hoja de vida (PDF)».
+6. **Capturas reales de proyectos (backlog):** se mantiene pendiente para una v2 por el presupuesto de peso (246,8 KB de 250 KB); requiere extraer CSS/JS o usar imágenes WebP con carga diferida.
+
+Estado final: `npm run verify` OK, axe 0 violaciones (48 pases), CLS 0, 246,8 KB, 1.197 nodos DOM; `check:prod` 9/9; CI en verde.

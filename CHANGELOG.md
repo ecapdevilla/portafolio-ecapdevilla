@@ -19,6 +19,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `privacidad.html` actualizada al 18-dic-2026: el formulario de contacto funciona localmente en el navegador y no envía ni almacena datos en el sitio; sin cookies ni terceros.
 - Botones flotantes en móvil separados (WhatsApp a 16 px y volver arriba a 88 px) y CTA del hero visibles en la primera pantalla.
 - Segunda revisión con Gemini (v2): botones del formulario con copy explícito de redirección («Abrir WhatsApp con mi mensaje» / «Abrir correo con mi mensaje»), microcopy de privacidad y mensaje prellenado del hero con cierre guía; comparativa v1→v2 y veredicto documentados en `docs/MEJORAS_MARKETING_WEB.md`.
+- Tercera revisión con Gemini (v3, con 10 capturas verificadas): promedio percibido **8,55** y veredicto «lista al 95 %». Ajustes aplicados: el botón flotante de WhatsApp se oculta cuando la sección de Contacto está en el centro de la pantalla, botones flotantes móviles más compactos (volver arriba 38 px semitransparente, WhatsApp 48 px) y separados; logro **RoboRAVE 2026** promovido al primer lugar de «Sobre mí» con tarjeta destacada; corregido el scrollspy para que «Trayectoria» no quede activo al estar en FAQ (sin enlace activo en secciones fuera del menú). Se mantuvo «Inglés A2» por honestidad y consistencia con el CV.
 
 ## [1.0.0] — 2026-12-17 · Release formal (Fases 0–4 del plan de madurez)
 
