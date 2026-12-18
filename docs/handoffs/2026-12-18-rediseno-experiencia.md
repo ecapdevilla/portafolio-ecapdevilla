@@ -23,6 +23,7 @@ Elevar la percepción profesional del portafolio (`index.html`) para que la pág
 - `cv.html` (atributos `width`/`height` de la foto)
 - `foto-perfil.jpg` (optimizada)
 - `scripts/a11y.mjs`
+- `scripts/check-prod.mjs` (el chequeo «HTML gzip razonable» mide gzip real con `zlib.gzipSync`)
 - `README.md`, `CHANGELOG.md`, `docs/PLAN_FASES.md`, este handoff
 
 ## Verificación
@@ -34,6 +35,7 @@ Elevar la percepción profesional del portafolio (`index.html`) para que la pág
   - Interacciones: filtros reservas=2, todos=19; ver más 6→19; búsqueda PowerGym=1; limpiar=6.
   - Móvil 390 px: `scrollWidth=390`, sin desbordes.
   - Rendimiento: LCP 632 ms, CLS 0, peso inicial **235,7 KB** (presupuesto ≤ 250 KB), 1.160 nodos DOM.
+  - `npm run check:prod`: 9/9 OK; el chequeo de tamaño del HTML ahora mide gzip real (130,2 KB crudos → **28,5 KB gzip**, límite 100 KB) en lugar de bytes descomprimidos.
 - Revisión visual con capturas Playwright en escritorio 1440×900 y móvil 390×844 de todas las secciones y footer.
 
 ## Riesgos residuales

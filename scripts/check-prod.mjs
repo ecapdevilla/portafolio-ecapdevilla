@@ -2,6 +2,7 @@
 // Chequeo de disponibilidad e integridad del sitio publicado (uptime + regresiones de privacidad).
 import fs from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { ROOT } from "./serve.mjs";
 
 const BASE = (process.env.PROD_BASE_URL || "https://ecapdevilla.github.io/portafolio-ecapdevilla/").replace(/\/?$/, "/");
@@ -42,7 +43,7 @@ const checks = [
   { name: "Fuente Inter", url: BASE + "fonts/inter-latin-var.woff2", statuses: [200], verify: r => r.size > 10000 },
   { name: "Fuente Sora", url: BASE + "fonts/sora-latin-var.woff2", statuses: [200], verify: r => r.size > 10000 },
   { name: "repos_list.json NO público (regresión de privacidad)", url: BASE + "repos_list.json", statuses: [404], verify: () => true },
-  { name: "HTML gzip razonable (< 100 KB)", url: BASE + "index.html", statuses: [200], verify: r => r.size < 100 * 1024 }
+  { name: "HTML gzip razonable (< 100 KB)", url: BASE + "index.html", statuses: [200], metric: r => gzipSync(r.buf).length, verify: r => gzipSync(r.buf).length < 100 * 1024 }
 ];
 
 const results = [];
@@ -52,7 +53,8 @@ for (const c of checks) {
   if (ok && c.verify) {
     try { ok = Boolean(c.verify(r)); } catch (_) { ok = false; }
   }
-  results.push({ name: c.name, url: c.url, ok, status: r.status, size: r.size });
+  const size = r.ok && c.metric ? c.metric(r) : r.size;
+  results.push({ name: c.name, url: c.url, ok, status: r.status, size });
 }
 
 console.log(`\n=== Chequeo de producción (${BASE}) ===`);
