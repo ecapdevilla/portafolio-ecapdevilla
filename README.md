@@ -16,7 +16,7 @@ index.html                  Página principal (HTML + CSS + JS embebidos)
 cv.html                     Hoja de vida web imprimible (fuente del PDF)
 privacidad.html             Política de privacidad (sin cookies ni analítica de terceros)
 HV_Estiben_Capdevilla.pdf   Hoja de vida en PDF (generada desde cv.html)
-foto-perfil.jpg             Fotografía profesional optimizada (640×640)
+foto-perfil.jpg             Fotografía profesional optimizada (540×540, ~34 KB)
 fonts/                      Fuentes Inter y Sora auto-hospedadas (WOFF2 variable, SIL OFL)
 scripts/                    Servidor local y verificaciones automáticas (Node 20)
 budgets.json                Presupuesto de rendimiento y parámetros de verificación
@@ -70,7 +70,7 @@ Los contadores de filtros y el total de proyectos se recalculan solos. Verificar
 ```
 
 ### 3. Fotografía
-Reemplazar `foto-perfil.jpg` manteniendo proporción cuadrada (ideal 640×640, JPG < 100 KB) para no afectar el rendimiento.
+Reemplazar `foto-perfil.jpg` manteniendo proporción cuadrada (540×540, JPG ~30–40 KB; máximo 640×640) y actualizar `width`/`height` en `index.html` y `cv.html` para no afectar el rendimiento.
 
 ### 4. Contacto y textos
 Buscar en `index.html` el número `573023233326` (enlaces `wa.me`), el correo `estiben.capdevilla@gmail.com` y las URLs de LinkedIn/GitHub. Actualizarlos en todos los lugares donde aparezcan.

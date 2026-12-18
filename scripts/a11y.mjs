@@ -48,10 +48,23 @@ try {
       const pressedReservas = await page.getAttribute('[data-filter="reservas"]', "aria-pressed");
       await page.click('[data-filter="all"]');
       const allCount = await page.locator("#projectsGrid .project").count();
-      report.interactions = { reservasCount, pressedReservas, allCount };
-      const interactiveOk = reservasCount === 2 && pressedReservas === "true" && allCount === 19;
-      console.log(`[index.html] filtros: reservas=${reservasCount} (aria-pressed=${pressedReservas}) · todos=${allCount} → ${interactiveOk ? "OK" : "FALLO"}`);
-      if (!interactiveOk) failed = true;
+      const visibleInitial = await page.locator("#projectsGrid .project:visible").count();
+      const moreBefore = await page.getAttribute("#projectsMore", "aria-expanded");
+      await page.click("#projectsMore");
+      const visibleExpanded = await page.locator("#projectsGrid .project:visible").count();
+      const moreAfter = await page.getAttribute("#projectsMore", "aria-expanded");
+      await page.fill("#projectSearch", "PowerGym");
+      const searchVisible = await page.locator("#projectsGrid .project:visible").count();
+      const searchTitle = (await page.locator("#projectsGrid .project:visible .thumb-title").first().textContent()) || "";
+      await page.click("#searchClear");
+      const visibleAfterClear = await page.locator("#projectsGrid .project:visible").count();
+      const searchCleared = await page.inputValue("#projectSearch");
+      report.interactions = { reservasCount, pressedReservas, allCount, visibleInitial, moreBefore, visibleExpanded, moreAfter, searchVisible, searchTitle, visibleAfterClear, searchCleared };
+      const interactiveOk = reservasCount === 2 && pressedReservas === "true" && allCount === 19 &&
+        visibleInitial === 6 && moreBefore === "false" && visibleExpanded === 19 && moreAfter === "true" &&
+        searchVisible === 1 && /PowerGym/.test(searchTitle) && visibleAfterClear === 6 && searchCleared === "";
+      console.log(`[index.html] filtros: reservas=${reservasCount} (aria-pressed=${pressedReservas}) · todos=${allCount}; ver más: ${visibleInitial}→${visibleExpanded}; búsqueda "PowerGym": ${searchVisible} → limpiar: ${visibleAfterClear} → ${interactiveOk ? "OK" : "FALLO"}`);
+      if (!interactiveOk || errors.length) failed = true;
     }
     await ctx.close();
   }

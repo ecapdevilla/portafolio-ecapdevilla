@@ -114,6 +114,7 @@ Fecha de inicio: 2026-12-17.
 | 2026-12-17 | F4 | Ensayo de rollback: archivo de prueba publicado y revertido en producción | `f1cfe6f` → `f169aff` | Live `rollback-drill.txt`: HTTP 200 tras publicar y HTTP 404 tras revertir; home HTTP 200. Rollback verificado en ~45 s |
 | 2026-12-17 | F4 | Cierre documental final, handoff de release y etiqueta `v1.0.0` | commit de cierre + tag `v1.0.0` | Documentación final, tag anotado en Git y verificación de producción |
 | 2026-12-18 | F5 | Integración del proyecto PowerGym (demo https://powergym-beige.vercel.app/) y contador a 19 proyectos | commit de esta iteración | `npm run verify` OK; axe 0 violaciones; check-links 19 URLs; CI/CodeQL en cierre |
+| 2026-12-18 | F5 | Rediseño de experiencia de la página principal: hero + ticker, bento de servicios, proceso, proyectos con buscador y «ver más», FAQ en dos columnas, contacto, footer y foto optimizada | commit de esta iteración | `npm run verify` OK (axe 0, CLS 0, 235,7 KB, 1.160 nodos); capturas escritorio 1440 px y móvil 390 px revisadas; CI en cierre |
 
 ## Riesgos abiertos y notas
 - **Terceros en runtime:** ninguno (fuentes auto-hospedadas); los enlaces externos solo se abren por decisión del visitante.
