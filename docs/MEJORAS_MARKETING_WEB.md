@@ -147,3 +147,44 @@ Sugerencias y decisiones:
 6. **Capturas reales de proyectos (backlog):** se mantiene pendiente para una v2 por el presupuesto de peso (246,8 KB de 250 KB); requiere extraer CSS/JS o usar imágenes WebP con carga diferida.
 
 Estado final: `npm run verify` OK, axe 0 violaciones (48 pases), CLS 0, 246,8 KB, 1.197 nodos DOM; `check:prod` 9/9; CI en verde.
+
+## 7. Revisión con ChatGPT (GPT-6 Luna · cuenta Plus de Edwin)
+
+Se mostró la misma página actualizada a ChatGPT usando el modelo más liviano disponible (`GPT-6 Luna`, esfuerzo Medio) para no gastar recursos innecesarios. ChatGPT confirmó que veía las 10 capturas (escritorio y móvil) y consultó el contenido publicado.
+
+Puntajes:
+
+| Dimensión | Puntaje |
+|---|---:|
+| Diseño visual | 8,8 |
+| Claridad de propuesta | 9,0 |
+| Confianza | 8,4 |
+| Conversión y prospección | 8,6 |
+| CV y marca personal | 8,5 |
+| Experiencia móvil | 8,1 |
+| **Global** | **8,6** |
+
+Veredicto: nivel profesional para presentarse comercialmente; listo para enviar a clientes pymes, colegios e instituciones, reclutadores, LinkedIn y prospección por WhatsApp, sin rediseñar de nuevo ni añadir backend, librerías, animaciones ni testimonios sin verificar.
+
+Recomendaciones y decisiones:
+
+1. **Eliminar superposición móvil (aplicada):** se ocultó por completo el botón flotante «volver arriba» en móvil (dejando solo el de WhatsApp, que ya se oculta en Contacto) y se mantiene la navegación normal del menú. Verificado en 390 px.
+2. **Más credibilidad en proyectos (aplicada parcialmente):** se reescribieron las descripciones de los 3 primeros proyectos para liderar con el problema/resultado (Apartamentos Cartagena, IED San Miguel Arcángel y Barbería El Corte). No se añadieron etiquetas de propiedad/cliente porque no hay información verificada para clasificarlos como propios, demo o de terceros; decisión pendiente para Estiben.
+3. **Más visibilidad del CV en móvil (aplicada):** el enlace «¿Reclutas talento o buscas perfil docente? Descarga mi hoja de vida (PDF) →» se movió justo debajo de los dos botones del hero, quedando visible en la primera pantalla móvil sin quitar protagonismo al CTA comercial.
+4. **Filtros cortados en móvil (aplicada):** los filtros de proyectos ahora se envuelven en varias filas en móvil, sin scroll horizontal oculto ni cortes; todos los contadores quedan visibles.
+
+Pendiente de validar en una revisión formal de accesibilidad (no detectado por axe): auditoría completa con lector de pantalla, foco a 200 % de zoom y prueba de contraste de etiquetas pequeñas. El chequeo automático actual (`axe-core`, HTML, enlaces y presupuesto) sigue en verde.
+
+## 8. Convergencia de ambos expertos
+
+| Punto | Gemini (v3) | ChatGPT (GPT-6 Luna) |
+|---|---|---|
+| Promedio / global | 8,55 | 8,6 |
+| Veredicto | Lista al 95 %, prospectar hoy | Lista para clientes, colegios y reclutadores |
+| Rediseño adicional | No necesario | No necesario |
+| Superposición móvil | Señalada | Señalada como prioridad alta (aplicada) |
+| Capturas reales / credibilidad de proyectos | Backlog v2 | Recomendado, sin bloquear lanzamiento |
+| CV visible para reclutadores | Bien integrado | Mejorar visibilidad móvil (aplicado) |
+| Backend, cookies, terceros | Mantener estático | Mantener estático |
+
+Conclusión: ambos evaluadores externos coinciden en que la dirección es correcta, la página está lista para prospección y las mejoras restantes son incrementales (capturas reales de proyectos, dominio propio, casos de estudio y metadatos de propiedad si Estiben los confirma), no bloqueantes.

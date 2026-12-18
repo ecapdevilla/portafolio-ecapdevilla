@@ -858,6 +858,17 @@ body.contact-in-view .wa-fab{visibility:hidden;opacity:0;transform:translateY(12
   .to-top{width:38px;height:38px;bottom:78px;right:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
   .to-top svg{width:16px;height:16px}
 }
+
+/* ===== ITERACIÓN 6: REVISIÓN CON CHATGPT (2026-12-18) ===== */
+.hero-cv{margin:12px 0 0}
+.hero-cv+.hero-trust{margin:14px 0 26px}
+@media(max-width:760px){
+  .hero-cv{font-size:.78rem;margin:10px 0 0}
+  .hero-cv+.hero-trust{margin:10px 0 20px}
+  .to-top{display:none}
+  .filters{flex-wrap:wrap;overflow:visible;margin:0 0 20px;padding:0;gap:8px}
+  .filter{padding:8px 12px;font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -917,6 +928,7 @@ body.contact-in-view .wa-fab{visibility:hidden;opacity:0;transform:translateY(12
             Hablemos de tu proyecto
           </a>
         </div>
+        <p class="hero-cv">¿Reclutas talento o buscas perfil docente? <a href="HV_Estiben_Capdevilla.pdf" target="_blank" rel="noopener">Descarga mi hoja de vida (PDF) →</a></p>
         <div class="hero-trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg> Cotización sin compromiso</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg> Atención directa con el desarrollador</span>
@@ -952,7 +964,6 @@ body.contact-in-view .wa-fab{visibility:hidden;opacity:0;transform:translateY(12
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           </a>
         </nav>
-        <p class="hero-cv">¿Reclutas talento o buscas perfil docente? <a href="HV_Estiben_Capdevilla.pdf" target="_blank" rel="noopener">Descarga mi hoja de vida (PDF) →</a></p>
       </div>
       <div class="hero-photo">
         <div class="photo-frame">
@@ -1565,7 +1576,7 @@ const PROJECTS = [
     mono: "AC",
     cat: "web",
     featured: true,
-    desc: "Sitio web de alojamiento con catálogo de apartamentos, consulta de disponibilidad y reservas directas por WhatsApp. Pago al llegar.",
+    desc: "Facilita la consulta de disponibilidad y las reservas directas de apartamentos por WhatsApp; el huésped consulta fechas y reserva en línea. Pago al llegar.",
     tags: ["Next.js", "Supabase", "Tailwind", "WhatsApp"],
     url: "https://apartamentos-cartagena.vercel.app/"
   },
@@ -1574,7 +1585,7 @@ const PROJECTS = [
     mono: "SM",
     cat: "web",
     featured: true,
-    desc: "Sitio institucional completo para una institución educativa distrital: noticias, admisiones, sedes, galería, transparencia, PQRS y portal.",
+    desc: "Centraliza la comunicación de una institución educativa distrital: noticias, admisiones, sedes, galería, transparencia, PQRS y portal en un solo sitio.",
     tags: ["Next.js", "Tailwind", "SEO"],
     url: "https://ied-san-miguel-next.vercel.app/"
   },
@@ -1583,7 +1594,7 @@ const PROJECTS = [
     mono: "BC",
     cat: "gestion",
     featured: true,
-    desc: "Sistema de gestión integral para barbería: servicios, clientes, agenda, ventas y control de ingresos.",
+    desc: "Organiza la operación diaria de una barbería: servicios, clientes, agenda, ventas y control de ingresos en un solo sistema.",
     tags: ["Next.js", "TypeScript", "Supabase"],
     url: "https://barberia-three-sigma.vercel.app/"
   },
