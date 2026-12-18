@@ -28,5 +28,19 @@ Se eligió la **opción 3**: saco azul marino, corbata verde oscuro, camisa blan
 - Capturas del hero en escritorio (1440 px) y móvil (390 px) revisadas con la nueva foto: encuadre correcto, sin recortes de rostro, buena legibilidad de las tarjetas flotantes.
 - `check:prod` 9/9 OK tras publicar; la foto de perfil en producción sirve la nueva versión.
 
+## Segunda iteración — mejora de apariencia (misma fecha, 2026-12-18)
+El usuario pidió mejorar la apariencia de la foto elegida: verse «más simpático y más clarito» sin cambiar la cara. Se abrió de nuevo Gemini web en modo **Crear imagen (Nano Banana 3)** con dos referencias:
+1. La opción 3 elegida (retrato con saco azul marino y corbata verde) como base.
+2. La selfie real reciente como referencia de identidad.
+
+Prompt: mantener saco azul marino, camisa blanca, corbata verde y fondo de estudio claro; mejorar iluminación y piel (más clara y luminosa de forma natural, sin blanquear ni cambiar el tono de piel), reducir ojeras y sombras, sonrisa más cálida, mirada más relajada y amable, aspecto más fresco y retoque natural; no cambiar estructura facial, ojos, nariz, boca, barba, cabello, edad ni identidad. Se pidieron 4 variantes.
+
+Gemini generó 4 nuevas opciones 1024×1024. Se eligió la **variante 4** (`Mejorada-4-fresca-luz-alta-ELEGIDA.jpg`): luz alta (high-key), fondo gris perla más claro, piel más luminosa, sonrisa amplia y cercana, manteniendo el rostro y el estilo. Las 4 mejoradas quedaron en JPEG 1024×1024 (calidad 92) en `C:\Users\capde\Downloads\Fotos perfil saco y corbata\Mejoradas`.
+
+Aplicado:
+- `foto-perfil.jpg`: variante 4 optimizada a **540×540, JPEG 32,2 KB** (calidad 84, sin EXIF). Reduce ligeramente el peso inicial del sitio.
+- `HV_Estiben_Capdevilla.pdf`: regenerado desde `cv.html` (394.941 bytes).
+- Capturas del hero en escritorio (1440 px) y móvil (390 px) revisadas: rostro más claro y expresión más amable, sin recortes.
+
 ## Rollback
 - Revertir el commit de esta iteración en `main` y hacer push; GitHub Pages republica en 30–60 s. El PDF y la foto anteriores quedan en el historial de Git.
