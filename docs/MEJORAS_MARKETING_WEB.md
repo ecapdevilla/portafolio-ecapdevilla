@@ -188,3 +188,26 @@ Pendiente de validar en una revisión formal de accesibilidad (no detectado por 
 | Backend, cookies, terceros | Mantener estático | Mantener estático |
 
 Conclusión: ambos evaluadores externos coinciden en que la dirección es correcta, la página está lista para prospección y las mejoras restantes son incrementales (capturas reales de proyectos, dominio propio, casos de estudio y metadatos de propiedad si Estiben los confirma), no bloqueantes.
+
+## 9. Investigación de referentes y mejoras de apariencia (2026-12-18)
+
+Se revisaron en navegador sitios personales de perfiles híbridos (ingeniería + educación/consultoría) y referentes de portafolios para reclutadores:
+
+| Referencia | Qué aporta | Decisión |
+|---|---|---|
+| Camilo Osorio — https://camilosorio.com/ | Editorial limpio, tipografía grande, «En números», proyectos seleccionados, servicios IA/automatización, ES/EN | Inspiración visual; no copiar H1 basado solo en nombre. |
+| Brittany Chiang — https://brittanychiang.com/ | Columna fija, experiencia con impacto, proyectos con imagen, writing | Tomar casos de estudio e impacto (pendiente). |
+| Kent C. Dodds — https://kentcdodds.com/ | Ingeniero + educador; promesa de valor, formación productizada, cursos | Crear sección de formación/talleres para instituciones (aplicado). |
+| Josh W. Comeau — https://joshwcomeau.com/ | Desarrollador + educador; marca lúdica, cursos interactivos, contenido | Tomar formación interactiva; no copiar ilustraciones caricaturescas. |
+| Sara Soueidan — https://sarasoueidan.com/ | UI engineer/educadora; tono cercano, blog, newsletter, curso | Tomar calidez y visibilidad de formación (aplicado parcial). |
+| Julian Rivera — https://jrssystems.tech/portfolio/en/ | Full stack colombiano + docente; CV visible en navbar, ES/EN, «Now» | Tomar CV en barra/menú y bilingüe (CV aplicado; EN pendiente). |
+
+Descartados: Kassaw Ayalew (dominio en venta) y Cara Phillips (diseño desactualizado).
+
+Aplicado en esta iteración:
+- Botón `CV` en la barra superior de escritorio y enlaces `Formación` + `Hoja de vida (PDF)` en el menú móvil.
+- Nueva sección `#formacion` oscura «Formación y talleres» con tres enfoques (IA aplicada al aula, robótica y pensamiento computacional, microclases y recursos interactivos) y CTA de WhatsApp para instituciones.
+- Limpieza de comentarios y espacios del CSS embebido para sostener el peso inicial en **248,8 KB** (límite 250 KB); 1.235 nodos DOM.
+- Documentado en `docs/handoffs/2026-12-18-formacion-talleres-cv-nav.md`.
+
+Pendiente al recibir testimonio real de Michelle con autorización: integrar sección de testimonios (2–3 reales). Backlog: casos de estudio + capturas reales, versión EN bajo demanda, dominio propio y ampliar oferta de talleres si Estiben desea precisar formatos/duración.
