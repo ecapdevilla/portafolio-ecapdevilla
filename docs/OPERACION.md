@@ -7,7 +7,7 @@ Runbook corto para desplegar, verificar, revertir y recuperar el sitio.
 - **URL:** https://ecapdevilla.github.io/portafolio-ecapdevilla/
 - **Datos:** ninguno en servidor; el contenido vive en `index.html` y `cv.html`.
 - **Dependencias externas en runtime:** ninguna de terceros (fuentes Inter y Sora auto-hospedadas en `fonts/`). Los enlaces a demos llevan a proyectos independientes en Vercel que solo se contactan si el visitante hace clic.
-- **Privacidad:** sin cookies, sin formularios, sin analítica de terceros. Política visible en `privacidad.html`. No se publican volcados de API ni metadatos de repositorios privados.
+- **Privacidad:** sin cookies, sin analítica de terceros y sin solicitudes a terceros en tiempo de ejecución; el formulario de contacto redacta el mensaje localmente y abre WhatsApp o correo (no guarda datos en el sitio). Política visible en `privacidad.html` (actualizada 2026-12-18). No se publican volcados de API ni metadatos de repositorios privados.
 - **Costo:** $0 (GitHub Pages + repositorio público + GitHub Actions en plan gratuito para repositorio público).
 
 ## Desplegar

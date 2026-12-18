@@ -1,0 +1,91 @@
+# Mejoras de marketing web, prospección y CV (revisión con Gemini)
+
+Fecha: 2026-12-18
+Fuente: sesión real en Gemini web (navegador del usuario) con 9 capturas de la página (escritorio 1440 px y móvil 390 px) y la URL de producción. Rol solicitado: doctor senior en marketing digital, diseño/UX web, prospección de clientes, copywriting de conversión y CV/marca personal.
+
+## 1. Diagnóstico de Gemini (resumen)
+
+Puntajes 1–10:
+
+| Dimensión | Puntaje | Lectura |
+|---|---:|---|
+| Diseño visual y UX | 8,0 | Limpio, moderno, buen contraste y ritmo; superior al promedio de freelancers. |
+| Claridad de propuesta | 6,0 | Se entiende qué hago, pero faltaba a quién resuelvo y qué gana el cliente. |
+| Confianza y autoridad | 7,0 | Foto real y 19 proyectos dan respaldo; faltan capturas reales de las apps. |
+| Conversión / prospección | 6,5 | Buenos botones de WhatsApp; faltaba pre-calificación del lead. |
+| CV y marca personal | 7,5 | Perfil híbrido único (Ingeniero + Magíster en Pedagogía); la dualidad «busco empleo / vendo software» diluía el mensaje. |
+| Móvil y accesibilidad | 8,0 | Buena adaptación; detalle en botones flotantes y foto que empujaba el CTA. |
+
+Hallazgos clave:
+
+- El H1 era el nombre propio; para un dueño de pyme el titular debe hablar de su problema/resultado (el nombre ya está en la barra).
+- El hero mezclaba mensaje comercial y búsqueda de empleo («oportunidades», «descargar hoja de vida» como CTA secundario).
+- Los servicios hablaban en jerga («kardex», «responsive») sin decir para quién son.
+- El contacto dependía de abrir WhatsApp sin contexto; convenía pre-calificar en 30 segundos.
+- Las tarjetas de proyectos usan degradados con iniciales; ideal futuro: capturas reales de las interfaces.
+- El botón de subir y el de WhatsApp quedaban muy juntos en móvil.
+
+## 2. Implementado en esta iteración (2026-12-18)
+
+| Sugerencia | Decisión | Cómo se aplicó |
+|---|---|---|
+| H1 orientado a resultado | Aplicada | H1: «Software a medida que ordena y hace crecer tu negocio»; nombre en línea de presentación «Hola, soy Estiben Rafael Capdevilla Pacheco». |
+| CTA secundario comercial en el hero | Aplicada | «Hablemos de tu proyecto» (WhatsApp con mensaje prellenado) reemplaza a «Descargar hoja de vida»; el CV queda como enlace discreto para reclutadores/docentes: «¿Reclutas talento o buscas perfil docente? Descarga mi hoja de vida (PDF) →». |
+| Público objetivo explícito | Aplicada | Copy del hero: «pymes, colegios e instituciones»; «Combino ingeniería y pedagogía…». |
+| Copy «Ideal para:» en servicios | Aplicada | Seis tarjetas de servicios con una línea de sector/necesidad real. |
+| Formulario estático para leads sin backend | Aplicada (sin terceros) | Formulario local en Contacto (nombre/empresa, necesidad, detalle) que redacta el mensaje en el dispositivo y abre WhatsApp o el correo; validación accesible, `aria-live`, aviso de privacidad; sin cookies ni envíos a servidor. |
+| Más contexto en mensajes de WhatsApp | Reforzada | Se conservan los mensajes específicos por servicio y por proyecto; se añaden el del hero y el del formulario. |
+| SEO local y datos estructurados | Aplicada | Meta/OG description orientadas a resultado; JSON-LD `Person` con `areaServed` (Barranquilla, Soledad, Cartagena, Colombia), `knowsAbout`, `url`, `image`, `description`. |
+| Separar botones flotantes en móvil | Aplicada | `wa-fab` a 16 px y `to-top` a 88 px de separación vertical; ambos alineados a la derecha. |
+| Privacidad coherente con el formulario | Aplicada | `privacidad.html` actualizada (18-dic-2026): el formulario redacta en el navegador y no almacena datos en el sitio. |
+| Proceso de trabajo antes de FAQ | Ya existía | La sección 03 «Cómo trabajo» (4 pasos) ya está antes de Proyectos y FAQ; no se duplicó. |
+| 6 destacados al frente y resto accesible | Ya existía | Proyectos muestra 6 destacados y «Ver los 19 proyectos» con buscador y filtros. |
+
+## 3. Backlog recomendado (no implementado aún)
+
+1. **Capturas reales de las 6 demos destacadas** (alto impacto, esfuerzo medio): reemplazar el degradado con iniciales por capturas limpias de la interfaz (sin datos sensibles), en WebP ligero y `loading="lazy"`; ideal un marco tipo navegador. Medir el presupuesto al agregarlas (hoy 245,6 KB de 250 KB; probablemente requiera subir el límite pactado o mover CSS a archivo cacheable).
+2. **Dominio propio** (`estibencapdevilla.com` / `.co`) apuntando a GitHub Pages; actualizar `canonical`, Open Graph y JSON-LD. Mejora percepción de marca y SEO local.
+3. **Dos rutas de audiencia** (empresa/pyme vs. colegio/reclutador): landing dedicada o conmutador de modo de visita que priorice proyectos y CTA según el visitante, sin duplicar peso.
+4. **Mini-casos de estudio** en los 3 proyectos estrella: problema → arquitectura → resultado operativo («Ver cómo está construido»), sin inventar testimonios.
+5. **Calculadora de alcance/cotización**: solo cuando Estiben defina rangos reales de inversión y tiempos; enviar el resumen prellenado a WhatsApp.
+6. **Analítica de conversión respetuosa de la privacidad** (p. ej. GoatCounter/Plausible) si se decide medir clics de WhatsApp/descargas; actualizar política de privacidad y consentimiento si aplica.
+7. **Prueba social real**: testimonios, logos o métricas de clientes solo con autorización expresa; nunca inventarlos.
+8. **CV en dos enfoques**: versión ejecutiva/técnica y versión docente/académica, alineadas con LinkedIn y con la narrativa del portafolio.
+
+## 4. Checklist reutilizable para futuros proyectos
+
+### Mensaje y hero
+- [ ] H1 con resultado/beneficio para el cliente, no solo nombre o cargo.
+- [ ] Nombre y credenciales visibles en la primera pantalla (barra o línea de presentación).
+- [ ] Público objetivo explícito («para pymes, colegios e instituciones»).
+- [ ] Diferencial único en una frase (ej.: ingeniería + pedagogía).
+- [ ] Botón primario (ver valor: proyectos/demo) y secundario (contacto) visibles en móvil sin hacer scroll.
+- [ ] Enlace separado para reclutadores/CV si el sitio también funciona como hoja de vida.
+
+### Conversión y prospección
+- [ ] Cada CTA de WhatsApp lleva mensaje prellenado con el servicio/proyecto de origen.
+- [ ] Formulario estático de 2–3 campos que arma el mensaje en el dispositivo (sin backend) si no hay servidor.
+- [ ] Validación accesible con `aria-live`, foco al error y aviso de privacidad visible.
+- [ ] Oferta concreta de bajo riesgo (diagnóstico sin costo, cotización sin compromiso) con afirmaciones reales.
+- [ ] Tarjetas de servicio con línea «Ideal para:» y beneficio en lenguaje del cliente.
+- [ ] No mezclar mensajes de «vendo software» y «busco empleo» en el mismo CTA principal.
+
+### Confianza y portafolio
+- [ ] Foto profesional real y logros verificables.
+- [ ] Mostrar primero 6 mejores proyectos; resto con búsqueda/filtros y «ver más».
+- [ ] Cuando el presupuesto lo permita: capturas reales de producto, no solo degradados con iniciales.
+- [ ] Nunca inventar testimonios, clientes, certificaciones ni métricas.
+
+### SEO, privacidad y rendimiento
+- [ ] Meta/OG description orientada a resultado + ciudad/país.
+- [ ] JSON-LD con `areaServed`, `knowsAbout`, `url`, `image` y perfiles (`sameAs`).
+- [ ] Política de privacidad actualizada si se agrega formulario, analítica o terceros.
+- [ ] Fuentes auto-hospedadas, imágenes optimizadas, sin librerías pesadas.
+- [ ] Presupuesto de rendimiento y `axe-core` en CI; probar 390 px y escritorio 1440 px.
+- [ ] Botones flotantes separados al menos 16 px en móvil para evitar toques accidentales.
+
+### Verificación antes de publicar
+- [ ] `npm run verify` (HTML, enlaces, secretos, axe, presupuesto).
+- [ ] Pruebas de interacción de filtros, búsqueda, «ver más» y formulario.
+- [ ] Capturas de todas las secciones en escritorio y móvil.
+- [ ] `npm run check:prod` y CI en verde.

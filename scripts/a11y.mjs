@@ -64,7 +64,34 @@ try {
         visibleInitial === 6 && moreBefore === "false" && visibleExpanded === 19 && moreAfter === "true" &&
         searchVisible === 1 && /PowerGym/.test(searchTitle) && visibleAfterClear === 6 && searchCleared === "";
       console.log(`[index.html] filtros: reservas=${reservasCount} (aria-pressed=${pressedReservas}) · todos=${allCount}; ver más: ${visibleInitial}→${visibleExpanded}; búsqueda "PowerGym": ${searchVisible} → limpiar: ${visibleAfterClear} → ${interactiveOk ? "OK" : "FALLO"}`);
-      if (!interactiveOk || errors.length) failed = true;
+
+      // Formulario de contacto: validación y composición local del mensaje (sin salir a la red)
+      await page.locator("#contacto").scrollIntoViewIfNeeded();
+      await page.waitForTimeout(500);
+      await page.evaluate(() => {
+        window.__lastExternal = null;
+        const orig = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function () {
+          if (this.target === "_blank" && /^https:\/\/wa\.me\//.test(this.href)) { window.__lastExternal = this.href; return; }
+          return orig.call(this);
+        };
+      });
+      await page.click('#leadForm button[type="submit"]');
+      const leadError = (await page.textContent("#leadStatus")) || "";
+      await page.fill("#leadName", "Barbería Demo");
+      await page.selectOption("#leadNeed", { label: "Sistema de gestión a medida" });
+      await page.fill("#leadDetail", "Control de citas y ventas");
+      await page.click('#leadForm button[type="submit"]');
+      const leadExternal = await page.evaluate(() => window.__lastExternal);
+      const leadStatus = (await page.textContent("#leadStatus")) || "";
+      const leadDecoded = leadExternal ? decodeURIComponent(leadExternal) : "";
+      const leadOk = /Escribe tu nombre/.test(leadError) &&
+        typeof leadExternal === "string" && leadExternal.startsWith("https://wa.me/573023233326?text=") &&
+        /Barbería Demo/.test(leadDecoded) && /Sistema de gestión a medida/.test(leadDecoded) && /Control de citas y ventas/.test(leadDecoded) &&
+        /Abriendo WhatsApp/.test(leadStatus);
+      report.interactions.leadForm = { leadError, leadStatus, leadUrlOk: typeof leadExternal === "string" && leadExternal.startsWith("https://wa.me/573023233326?text=") };
+      console.log(`[index.html] formulario de contacto: validación=${/Escribe tu nombre/.test(leadError) ? "OK" : "FALLO"} · mensaje WhatsApp=${leadOk ? "OK" : "FALLO"}`);
+      if (!interactiveOk || !leadOk || errors.length) failed = true;
     }
     await ctx.close();
   }

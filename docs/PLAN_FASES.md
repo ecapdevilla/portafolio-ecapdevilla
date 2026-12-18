@@ -115,6 +115,7 @@ Fecha de inicio: 2026-12-17.
 | 2026-12-17 | F4 | Cierre documental final, handoff de release y etiqueta `v1.0.0` | commit de cierre + tag `v1.0.0` | Documentación final, tag anotado en Git y verificación de producción |
 | 2026-12-18 | F5 | Integración del proyecto PowerGym (demo https://powergym-beige.vercel.app/) y contador a 19 proyectos | commit de esta iteración | `npm run verify` OK; axe 0 violaciones; check-links 19 URLs; CI/CodeQL en cierre |
 | 2026-12-18 | F5 | Rediseño de experiencia de la página principal: hero + ticker, bento de servicios, proceso, proyectos con buscador y «ver más», FAQ en dos columnas, contacto, footer y foto optimizada | commit de esta iteración | `npm run verify` OK (axe 0, CLS 0, 235,7 KB, 1.160 nodos); capturas escritorio 1440 px y móvil 390 px revisadas; CI en cierre |
+| 2026-12-18 | F5 | Auditoría de marketing/UX/prospección/CV con Gemini y ajustes de conversión: H1 por beneficio, CTA WhatsApp en hero, «Ideal para» en servicios, formulario local sin backend, SEO `areaServed`/`knowsAbout` y guía reutilizable | commit de esta iteración | `npm run verify` OK (axe 0, 48 pases, formulario validado, CLS 0, 245,6 KB, 1.197 nodos); capturas escritorio y móvil revisadas; CI y `check:prod` en cierre |
 
 ## Riesgos abiertos y notas
 - **Terceros en runtime:** ninguno (fuentes auto-hospedadas); los enlaces externos solo se abren por decisión del visitante.

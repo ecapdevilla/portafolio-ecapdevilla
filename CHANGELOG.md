@@ -3,17 +3,21 @@
 Todos los cambios relevantes de este proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado semántico para releases.
 
-## [Sin publicar] - 2026-12-18 - Rediseño de experiencia e integración de PowerGym
+## [Sin publicar] - 2026-12-18 - Rediseño de experiencia, auditoría de marketing e integración de PowerGym
 
 ### Añadido
 - Nuevo proyecto destacado **PowerGym · Gestión de gimnasio** en `PROJECTS` (categoría `gestion`), con demo en https://powergym-beige.vercel.app/ y stack Next.js + TypeScript + Supabase con RLS. Contador de proyectos actualizado a **19** (`statProjects`, README y CI); verificación de enlaces y axe ajustada a 19 proyectos.
 - Rediseño visual y de experiencia de la página principal: hero con halo vivo, ticker de capacidades, estadísticas en tarjetas de cristal, servicios en formato bento asimétrico (tarjeta destacada oscura + tarjeta de sistemas + cuatro tarjetas compactas) y proceso con paso inicial destacado y conectores.
 - Proyectos: buscador en vivo por nombre, descripción, tecnología o categoría; estado accesible con `aria-live`; carga inicial de 6 proyectos destacados (incluye **Barbería El Corte**) con botón «Ver los 19 proyectos»; estado vacío cuando no hay coincidencias.
 - Sobre mí con logros en tarjetas y datos con íconos de color; trayectoria con fechas en píldora y formación diferenciada; FAQ en dos columnas con tarjeta de contacto directo por WhatsApp; contacto con textura de plano, titular con degradado y sellos de confianza; pie de página en dos columnas equilibradas.
-- Accesibilidad: foco visible (`:focus-visible`) de alto contraste en fondos claros y oscuros; pruebas de interacción ampliadas en `scripts/a11y.mjs` (filtros, ver más, búsqueda y limpieza).
+- Accesibilidad: foco visible (`:focus-visible`) de alto contraste en fondos claros y oscuros; pruebas de interacción ampliadas en `scripts/a11y.mjs` (filtros, ver más, búsqueda, limpieza y formulario de contacto).
+- **Auditoría de marketing con Gemini (doctor en marketing web, prospección y CV):** hero con H1 orientado a beneficio («Software a medida que ordena y hace crecer tu negocio»), nombre en línea de presentación, CTA secundario «Hablemos de tu proyecto» por WhatsApp y enlace discreto a la hoja de vida para reclutadores/docentes; línea «Ideal para:» en las 6 tarjetas de servicios; formulario de contacto local sin backend que redacta el mensaje y abre WhatsApp o correo; JSON-LD `Person` ampliado con `areaServed` (Barranquilla, Soledad, Cartagena, Colombia), `knowsAbout`, `url` e `image`; meta y Open Graph orientadas a resultado.
+- Guía reutilizable `docs/MEJORAS_MARKETING_WEB.md` con el diagnóstico, lo aplicado, el backlog priorizado y un checklist de marketing web, prospección, CV, SEO, privacidad y rendimiento para futuros proyectos.
 
 ### Cambiado
 - `foto-perfil.jpg` optimizada de 640×640 (52,2 KB) a 540×540 (33,6 KB) manteniendo la calidad visual; atributos `width`/`height` actualizados en `index.html` y `cv.html`.
+- `privacidad.html` actualizada al 18-dic-2026: el formulario de contacto funciona localmente en el navegador y no envía ni almacena datos en el sitio; sin cookies ni terceros.
+- Botones flotantes en móvil separados (WhatsApp a 16 px y volver arriba a 88 px) y CTA del hero visibles en la primera pantalla.
 
 ## [1.0.0] — 2026-12-17 · Release formal (Fases 0–4 del plan de madurez)
 
