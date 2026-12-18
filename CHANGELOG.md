@@ -18,6 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `foto-perfil.jpg` optimizada de 640×640 (52,2 KB) a 540×540 (33,6 KB) manteniendo la calidad visual; atributos `width`/`height` actualizados en `index.html` y `cv.html`.
 - `privacidad.html` actualizada al 18-dic-2026: el formulario de contacto funciona localmente en el navegador y no envía ni almacena datos en el sitio; sin cookies ni terceros.
 - Botones flotantes en móvil separados (WhatsApp a 16 px y volver arriba a 88 px) y CTA del hero visibles en la primera pantalla.
+- Segunda revisión con Gemini (v2): botones del formulario con copy explícito de redirección («Abrir WhatsApp con mi mensaje» / «Abrir correo con mi mensaje»), microcopy de privacidad y mensaje prellenado del hero con cierre guía; comparativa v1→v2 y veredicto documentados en `docs/MEJORAS_MARKETING_WEB.md`.
 
 ## [1.0.0] — 2026-12-17 · Release formal (Fases 0–4 del plan de madurez)
 

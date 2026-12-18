@@ -89,3 +89,34 @@ Hallazgos clave:
 - [ ] Pruebas de interacción de filtros, búsqueda, «ver más» y formulario.
 - [ ] Capturas de todas las secciones en escritorio y móvil.
 - [ ] `npm run check:prod` y CI en verde.
+
+## 5. Segunda revisión con Gemini (v2)
+
+Se reenvió la página actualizada a Gemini con el detalle de los 8 cambios aplicados. Gemini indicó que en ese reintento las capturas no le cargaron, por lo que su segunda nota se basa en la descripción de los cambios y en su revisión previa; la validación visual real se hizo localmente con capturas nuevas (escritorio 1440 px y móvil 390 px).
+
+Puntajes comparativos (v1 → v2):
+
+| Dimensión | v1 | v2 | Variación |
+|---|---:|---:|---:|
+| Diseño visual | 8,0 | 8,0 | = |
+| Claridad de propuesta | 6,0 | 8,5 | +2,5 |
+| Confianza | 7,0 | 8,0 | +1,0 |
+| Conversión / prospección | 6,5 | 8,5 | +2,0 |
+| CV / marca personal | 7,5 | 8,0 | +0,5 |
+| Experiencia móvil | 8,0 | 8,5 | +0,5 |
+| **Promedio** | **7,1** | **8,25** | **+1,15** |
+
+Lectura de Gemini:
+
+- Lo que mejoró y no debe tocarse: el hero por beneficio + público, la jerarquía de CTAs (CV como micro-enlace), «Ideal para:» en servicios y el formulario pre-cualificador sin backend.
+- Riesgos señalados: H1 largo en móvil (verificado localmente: queda en 3 líneas y ambos CTA se ven en la primera pantalla), doble vía de WhatsApp en hero vs. sección 07 y expectativa de redirección al enviar el formulario.
+- Tres ajustes sugeridos: (1) copy de botones del formulario que anticipe la redirección; (2) vigilar que el H1 no supere 3 líneas en 390 px; (3) guiar el mensaje de WhatsApp del hero o llevar el CTA al formulario.
+- Veredicto: página lista para prospección activa; dirección general correcta (sin plantillas sobrecargadas ni métricas inventadas).
+
+Aplicado tras la v2:
+
+- Botones del formulario: «Abrir WhatsApp con mi mensaje» y «Abrir correo con mi mensaje»; microcopy: «Se abrirá WhatsApp o tu correo con el resumen listo para enviar. Tus datos no se guardan en este sitio.»
+- Mensaje prellenado del CTA del hero con cierre guía: «…Lo que necesito resolver es: ».
+- H1 móvil verificado en 3 líneas y ambos CTA visibles sin scroll (sin cambios adicionales).
+
+Pendiente del backlog (sin cambios): capturas reales de demos, dominio propio, modo de visita empresa/reclutador, mini-casos de estudio, calculadora con precios reales, analítica respetuosa de privacidad, prueba social real y textos de prospección para WhatsApp/LinkedIn.
