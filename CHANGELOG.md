@@ -3,6 +3,12 @@
 Todos los cambios relevantes de este proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado semántico para releases.
 
+## [Sin publicar] - 2026-12-18 — Integración de PowerGym
+
+### Añadido
+- Nuevo proyecto destacado **PowerGym · Gestión de gimnasio** en `PROJECTS` (categoría `gestion`), con demo en https://powergym-beige.vercel.app/ y stack Next.js + TypeScript + Supabase con RLS.
+- Contador de proyectos actualizado a **19** (`statProjects`, README y CI); verificación de enlaces y axe ajustada a 19 proyectos.
+
 ## [1.0.0] — 2026-12-17 · Release formal (Fases 0–4 del plan de madurez)
 
 Primer release gestionado del portafolio tras la auditoría con el Playbook de Desarrollo de Software de Alto Nivel v2 (Nivel 1 — MVP/pequeño).

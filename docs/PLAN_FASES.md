@@ -51,7 +51,7 @@ Fecha de inicio: 2026-12-17.
 **Evidencia de cierre:**
 - `axe-core 4.10.2` sobre el sitio publicado: **0 violaciones** en `index.html` (42 pases) y **0 violaciones** en `cv.html` (24 pases).
 - `https://ecapdevilla.github.io/portafolio-ecapdevilla/repos_list.json` → **HTTP 404**.
-- Filtro de proyectos en vivo: "Reservas y comunidad" muestra 2 tarjetas y marca `aria-pressed="true"`; "Todos" restaura 18.
+- Filtro de proyectos en vivo: "Reservas y comunidad" muestra 2 tarjetas y marca `aria-pressed="true"`; "Todos" restaura 19.
 - Portada publicada con `role="group"`, `aria-pressed`, contraste actualizado (`#15803d`, `#57677f`), `<nav class="hero-socials">` y `<aside class="floating-tools">`.
 
 ## Fase 2 · Verificación automática y CI — ✅ Completada (2026-12-17, commits `9211e49` y `c10d852`)
@@ -113,10 +113,11 @@ Fecha de inicio: 2026-12-17.
 | 2026-12-17 | F4 | Changelog y auditoría final del release v1.0.0 (72,7 % Sólido) | `34b27b6` | `CHANGELOG.md` y `docs/AUDITORIA_PLAYBOOK.md` actualizados |
 | 2026-12-17 | F4 | Ensayo de rollback: archivo de prueba publicado y revertido en producción | `f1cfe6f` → `f169aff` | Live `rollback-drill.txt`: HTTP 200 tras publicar y HTTP 404 tras revertir; home HTTP 200. Rollback verificado en ~45 s |
 | 2026-12-17 | F4 | Cierre documental final, handoff de release y etiqueta `v1.0.0` | commit de cierre + tag `v1.0.0` | Documentación final, tag anotado en Git y verificación de producción |
+| 2026-12-18 | F5 | Integración del proyecto PowerGym (demo https://powergym-beige.vercel.app/) y contador a 19 proyectos | commit de esta iteración | `npm run verify` OK; axe 0 violaciones; check-links 19 URLs; CI/CodeQL en cierre |
 
 ## Riesgos abiertos y notas
 - **Terceros en runtime:** ninguno (fuentes auto-hospedadas); los enlaces externos solo se abren por decisión del visitante.
-- **Enlaces a demos:** 18 proyectos en Vercel + GitHub + LinkedIn monitoreados a diario por `monitor.yml`; si uno cae se abre issue automáticamente.
+- **Enlaces a demos:** 19 proyectos en Vercel + GitHub + LinkedIn monitoreados a diario por `monitor.yml`; si uno cae se abre issue automáticamente.
 - **Historial de Git:** conserva versiones anteriores de `repos_list.json`; si se requiere purga total del historial, hacer reescritura coordinada con aprobación humana o rotar el repositorio.
 - **Analítica de tráfico:** omitida deliberadamente por privacidad (sin cookies ni terceros); evaluar GoatCounter/Plausible si se necesita medición de conversiones.
 - **Deuda aceptada:** `minimatch` moderado en dependencia de desarrollo de `html-validate` (no afecta runtime; revisar en revisión trimestral); CSS/JS inline (revisar si el sitio crece); sin página 404/sitemap propios.

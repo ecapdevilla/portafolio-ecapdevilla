@@ -49,7 +49,7 @@ try {
       await page.click('[data-filter="all"]');
       const allCount = await page.locator("#projectsGrid .project").count();
       report.interactions = { reservasCount, pressedReservas, allCount };
-      const interactiveOk = reservasCount === 2 && pressedReservas === "true" && allCount === 18;
+      const interactiveOk = reservasCount === 2 && pressedReservas === "true" && allCount === 19;
       console.log(`[index.html] filtros: reservas=${reservasCount} (aria-pressed=${pressedReservas}) · todos=${allCount} → ${interactiveOk ? "OK" : "FALLO"}`);
       if (!interactiveOk) failed = true;
     }

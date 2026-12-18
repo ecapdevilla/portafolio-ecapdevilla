@@ -27,7 +27,7 @@ jobs:
         id: prod
         continue-on-error: true
         run: npm run check:prod
-      - name: Verificar enlaces externos (18 demos y perfiles)
+      - name: Verificar enlaces externos (19 demos y perfiles)
         id: links
         continue-on-error: true
         run: npm run check:links:external

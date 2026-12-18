@@ -2,7 +2,7 @@
 
 [![Quality gates](https://github.com/ecapdevilla/portafolio-ecapdevilla/actions/workflows/quality.yml/badge.svg)](https://github.com/ecapdevilla/portafolio-ecapdevilla/actions/workflows/quality.yml)
 
-Sitio personal estático que presenta el perfil profesional, 18 proyectos desplegados en Vercel, servicios, trayectoria, hoja de vida y canales de contacto.
+Sitio personal estático que presenta el perfil profesional, 19 proyectos desplegados en Vercel, servicios, trayectoria, hoja de vida y canales de contacto.
 
 - **En producción:** https://ecapdevilla.github.io/portafolio-ecapdevilla/
 - **Repositorio:** https://github.com/ecapdevilla/portafolio-ecapdevilla (rama `main`)
@@ -105,7 +105,7 @@ npm run verify         # ejecuta todas las verificaciones locales
 |---|---|---|
 | `npm run check:html` | HTML válido en `index.html` y `cv.html` | `html-validate` |
 | `npm run check:links` | Anclas internas, recursos locales (incl. fuentes), HTTPS y `noopener` | `scripts/check-links.mjs` |
-| `npm run check:links:external` | 18 demos de Vercel + GitHub + LinkedIn (reintentos y timeout) | `scripts/check-links.mjs --external` |
+| `npm run check:links:external` | 19 demos de Vercel + GitHub + LinkedIn (reintentos y timeout) | `scripts/check-links.mjs --external` |
 | `npm run check:secrets` | Patrones de claves/tokens/contraseñas en el repo | `scripts/check-secrets.mjs` |
 | `npm run check:a11y` | `axe-core` en `index.html` y `cv.html`, filtros, consola y móvil 390 px | Playwright + axe-core |
 | `npm run check:perf` | LCP, CLS, peso inicial local y nodos DOM contra `budgets.json` | Playwright |

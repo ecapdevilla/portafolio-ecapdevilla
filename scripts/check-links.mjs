@@ -77,8 +77,8 @@ for (const page of pages) {
 const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const projectSection = indexHtml.slice(indexHtml.indexOf("const PROJECTS = ["), indexHtml.indexOf("/* ===== RENDER ===== */"));
 const projectUrls = [...projectSection.matchAll(/url:\s*"([^"]+)"/g)].map(m => m[1]);
-checks.push({ page: "index.html", type: "proyectos", target: `${projectUrls.length} URLs`, ok: projectUrls.length >= 18 });
-if (projectUrls.length < 18) failures.push(`index.html: se esperaban al menos 18 proyectos y se encontraron ${projectUrls.length}`);
+checks.push({ page: "index.html", type: "proyectos", target: `${projectUrls.length} URLs`, ok: projectUrls.length >= 19 });
+if (projectUrls.length < 19) failures.push(`index.html: se esperaban al menos 19 proyectos y se encontraron ${projectUrls.length}`);
 for (const u of projectUrls) {
   if (!/^https:\/\//.test(u)) failures.push(`index.html: URL de proyecto sin HTTPS ${u}`);
 }

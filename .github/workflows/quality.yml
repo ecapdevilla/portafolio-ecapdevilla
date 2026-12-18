@@ -72,5 +72,5 @@ jobs:
           cache: npm
       - name: Instalar dependencias
         run: npm ci
-      - name: Verificar los 18 proyectos y perfiles enlazados
+      - name: Verificar los 19 proyectos y perfiles enlazados
         run: npm run check:links:external
